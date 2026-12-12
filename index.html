@@ -20,9 +20,13 @@
   <meta name="twitter:description" content="Jamie McNiel. Creative Director at Rebellions. 24 years of brand, product and web design, from Long Beach, California." />
   <meta name="twitter:image" content="https://reductive.co/assets/og/share.jpg" />
 
+  <link rel="preload" as="image" href="assets/shader/mesh-poster.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="b.css?v=3b0961e6" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="b.css?v=4f0f19fe" />
+  <!-- Satoshi loads without blocking first paint; the fallback face shows until it lands. -->
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
   <div class="loader" id="loader">
@@ -75,17 +79,17 @@
         <h1 class="hero__hed">Brand, product and web design for software, AI silicon and music</h1>
         <a class="hero__caption" href="#tools">Shader lab, WebGL, 2026</a>
         <div class="train" id="train">
-          <a class="card card--2" href="projects/rebellions.html"><video src="assets/rebellions/rebel100-chip-to-card.mp4?v=b748d09c" poster="assets/rebellions/rebel100-chip-to-card-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Rebellions<span class="meta-line">Brand, social</span></span></a>
-          <a class="card card--0" href="projects/music.html"><img src="assets/music/hb-epk-card.jpg" alt="" /><span class="card__cap">Music<span class="meta-line">Identity, posters</span></span></a>
-          <a class="card card--1" href="projects/nudge-security.html"><img src="assets/nudge/work-bento-2026.jpg" alt="" /><span class="card__cap">Nudge Security<span class="meta-line">Brand, product</span></span></a>
-          <a class="card card--3" href="projects/prevoty.html"><img src="assets/prevoty/brand-bento.jpg" alt="" /><span class="card__cap">Prevoty<span class="meta-line">Brand</span></span></a>
-          <a class="card card--4" href="projects/imperva.html"><img src="assets/imperva/video/overview-logo.jpg" alt="" /><span class="card__cap">Imperva<span class="meta-line">Product, data</span></span></a>
-          <a class="card card--5" href="projects/leadership-university.html"><img src="assets/leadu/app-dubrovnik.jpg" alt="" /><span class="card__cap">Leadership University<span class="meta-line">Web</span></span></a>
-          <a class="card card--6" href="projects/c-qnc-synth.html"><img src="assets/cqnc/synth-app.jpg" alt="" /><span class="card__cap">C-QNC Synth<span class="meta-line">Instrument</span></span></a>
-          <a class="card card--7" href="projects/bbc-worldwide.html"><img src="assets/bbc-wwd/01_dino_home.jpg" alt="" /><span class="card__cap">BBC Worldwide<span class="meta-line">Digital</span></span></a>
-          <a class="card card--9" href="https://shader-lab-five.vercel.app"><img src="assets/shader/lab-card.jpg" alt="" /><span class="card__cap">Shader lab<span class="meta-line">Generative</span></span></a>
-          <a class="card card--10" href="https://shader-lab-five.vercel.app/#glitchcut"><video src="assets/glitchcut/glitchcut-loop.mp4?v=cbe19e91" poster="assets/glitchcut/glitchcut-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Glitchcut<span class="meta-line">Video</span></span></a>
-          <a class="card card--11" href="https://fontlab-type.vercel.app"><img src="assets/fontlab/fontlab-app.jpg" alt="" /><span class="card__cap">Fontlab<span class="meta-line">Type</span></span></a>
+          <a class="card card--2" href="projects/rebellions.html"><video data-src="assets/rebellions/rebel100-chip-to-card.mp4?v=b748d09c" data-poster="assets/rebellions/rebel100-chip-to-card-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Rebellions<span class="meta-line">Brand, social</span></span></a>
+          <a class="card card--0" href="projects/music.html"><img loading="lazy" decoding="async" src="assets/music/hb-epk-card.jpg" alt="" /><span class="card__cap">Music<span class="meta-line">Identity, posters</span></span></a>
+          <a class="card card--1" href="projects/nudge-security.html"><img loading="lazy" decoding="async" src="assets/nudge/work-bento-2026.jpg" alt="" /><span class="card__cap">Nudge Security<span class="meta-line">Brand, product</span></span></a>
+          <a class="card card--3" href="projects/prevoty.html"><img loading="lazy" decoding="async" src="assets/prevoty/brand-bento.jpg" alt="" /><span class="card__cap">Prevoty<span class="meta-line">Brand</span></span></a>
+          <a class="card card--4" href="projects/imperva.html"><img loading="lazy" decoding="async" src="assets/imperva/video/overview-logo.jpg" alt="" /><span class="card__cap">Imperva<span class="meta-line">Product, data</span></span></a>
+          <a class="card card--5" href="projects/leadership-university.html"><img loading="lazy" decoding="async" src="assets/leadu/app-dubrovnik.jpg" alt="" /><span class="card__cap">Leadership University<span class="meta-line">Web</span></span></a>
+          <a class="card card--6" href="projects/c-qnc-synth.html"><img loading="lazy" decoding="async" src="assets/cqnc/synth-app.jpg" alt="" /><span class="card__cap">C-QNC Synth<span class="meta-line">Instrument</span></span></a>
+          <a class="card card--7" href="projects/bbc-worldwide.html"><img loading="lazy" decoding="async" src="assets/bbc-wwd/01_dino_home.jpg" alt="" /><span class="card__cap">BBC Worldwide<span class="meta-line">Digital</span></span></a>
+          <a class="card card--9" href="https://shader-lab-five.vercel.app"><img loading="lazy" decoding="async" src="assets/shader/lab-card.jpg" alt="" /><span class="card__cap">Shader lab<span class="meta-line">Generative</span></span></a>
+          <a class="card card--10" href="https://shader-lab-five.vercel.app/#glitchcut"><video data-src="assets/glitchcut/glitchcut-loop.mp4?v=cbe19e91" data-poster="assets/glitchcut/glitchcut-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Glitchcut<span class="meta-line">Video</span></span></a>
+          <a class="card card--11" href="https://fontlab-type.vercel.app"><img loading="lazy" decoding="async" src="assets/fontlab/fontlab-app.jpg" alt="" /><span class="card__cap">Fontlab<span class="meta-line">Type</span></span></a>
         </div>
         </div>
       </div>
@@ -107,7 +111,7 @@
         </span>
       </a>
       <a class="cell cell--card cell--span3 reveal" href="projects/nudge-security.html">
-        <span class="media media--16x9"><img src="assets/nudge/work-bento-2026.jpg" alt="" /></span>
+        <span class="media media--16x9"><img loading="lazy" decoding="async" src="assets/nudge/work-bento-2026.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Nudge Security</span>
           <span class="meta-line">Brand, product, 2022 to 2026</span>
@@ -115,7 +119,7 @@
         </span>
       </a>
       <a class="cell cell--card cell--tall reveal" href="projects/music.html">
-        <span class="media"><img src="assets/music/hb-epk-tall.jpg" alt="" /></span>
+        <span class="media"><img loading="lazy" decoding="async" src="assets/music/hb-epk-tall.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Music</span>
           <span class="meta-line">Identity, posters, 2023 to 2025</span>
@@ -123,7 +127,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="projects/imperva.html">
-        <span class="media media--4x3"><img src="assets/imperva/video/overview-logo.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/imperva/video/overview-logo.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Imperva</span>
           <span class="meta-line">Product, brand, 2018 to 2022</span>
@@ -131,7 +135,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="projects/prevoty.html">
-        <span class="media media--4x3"><img src="assets/prevoty/brand-bento.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/prevoty/brand-bento.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Prevoty</span>
           <span class="meta-line">Brand, product, 2012 to 2018</span>
@@ -139,7 +143,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="projects/leadership-university.html">
-        <span class="media media--4x3"><img src="assets/leadu/app-dubrovnik.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/leadu/app-dubrovnik.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Leadership University</span>
           <span class="meta-line">Brand, web, 2019</span>
@@ -147,7 +151,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="projects/c-qnc-synth.html">
-        <span class="media media--4x3"><img src="assets/cqnc/synth-app.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/cqnc/synth-app.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">C-QNC Synth</span>
           <span class="meta-line">Instrument, side project, 2025 to 2026</span>
@@ -173,7 +177,7 @@
         <p class="body">Each one is live at a URL.</p>
       </div>
       <a class="cell cell--card reveal" href="https://shader-lab-five.vercel.app">
-        <span class="media media--4x3"><img src="assets/shader/mesh-card.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/shader/mesh-card.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Shader lab</span>
           <span class="meta-line">Generative, WebGL, 2026</span>
@@ -181,7 +185,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="https://shader-lab-five.vercel.app/#glitchcut">
-        <span class="media media--4x3"><img src="assets/glitchcut/glitchcut-still.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/glitchcut/glitchcut-still.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Glitchcut</span>
           <span class="meta-line">Video, Web Audio, 2026</span>
@@ -189,7 +193,7 @@
         </span>
       </a>
       <a class="cell cell--card reveal" href="https://fontlab-type.vercel.app">
-        <span class="media media--4x3"><img src="assets/fontlab/fontlab-app.jpg" alt="" /></span>
+        <span class="media media--4x3"><img loading="lazy" decoding="async" src="assets/fontlab/fontlab-app.jpg" alt="" /></span>
         <span class="cell__text">
           <span class="heading-lg">Fontlab</span>
           <span class="meta-line">Type, parametric, 2026</span>
@@ -323,8 +327,10 @@
         };
         if (v && !reduce) {
           const start = function () { v.src = v.dataset.src; v.load(); loaded = true; apply(); };
-          if (document.readyState === 'complete') start();
-          else window.addEventListener('load', start, { once: true });
+          // Not on 'load': that waits for every image and film on the page.
+          const kick = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start); };
+          if (document.readyState !== 'loading') kick();
+          else document.addEventListener('DOMContentLoaded', kick, { once: true });
         }
         onScroll(apply);
       })();
@@ -410,7 +416,7 @@
               if (!v.src) { v.src = v.dataset.src; v.load(); }
               v.play().catch(function () {});
             } else if (!v.paused) v.pause();
-          }, { rootMargin: '200px 0px' }).observe(host);
+          }, { rootMargin: window.innerWidth < 900 ? '0px' : '200px 0px' }).observe(host);
         });
       })();
 
@@ -419,6 +425,9 @@
       (function () {
         const vs = document.querySelectorAll('.train video');
         if (!vs.length) return;
+        // The train is hidden under 900px, so a phone never fetches its films.
+        if (window.innerWidth >= 900) vs.forEach(function (v) { if (v.dataset.poster) v.poster = v.dataset.poster; if (!v.src && v.dataset.src) v.src = v.dataset.src; });
+        else return;
         if (reduce) { vs.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.load(); }); return; }
         if (!('IntersectionObserver' in window)) return;
         const io = new IntersectionObserver(function (es) {

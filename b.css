@@ -121,7 +121,7 @@ img { display: block; }
    sheets cover it; a script fades it out as Work arrives and
    back in behind the Tools & Builds head, which is clear.
    ───────────────────────────────────────────────────────── */
-.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--obsidian); }
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--obsidian) url(assets/shader/mesh-poster.jpg) center 40% / cover no-repeat; }
 .hero__mesh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transform: scale(1.06); }
 /* Darkens the loop where the hed sits, so white type holds over its brightest frames */
 .backdrop__scrim {
