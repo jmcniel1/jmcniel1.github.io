@@ -142,7 +142,7 @@ img { display: block; }
   position: absolute;
   top: 0; left: 100vw;
   height: 100%;
-  width: 3499px;
+  width: 4040px;
   z-index: 4;
   will-change: transform;
 }
@@ -151,7 +151,8 @@ img { display: block; }
   overflow: hidden;
   background: var(--obsidian);
 }
-.card img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.card img,
+.card video { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .card__title {
   font-weight: 500;
   position: absolute; left: 14px; top: 14px;
@@ -167,9 +168,11 @@ img { display: block; }
 .card--3  { left: 0; top: 55%; width: 540px; aspect-ratio: 16 / 10; --speed: 1.0; --drift: -20px; z-index: 2; }          /* Prevoty */
 .card--4  { left: 1470px; top: 39%; width: 680px; aspect-ratio: 16 / 9; --speed: 1.28; --drift: 18px; z-index: 2; }           /* Imperva wheel */
 .card--5  { left: 2340px; top: 59%; width: 550px; aspect-ratio: 3208 / 2008; --speed: 1.14; --drift: -16px; z-index: 3; }      /* Leadership University */
-.card--6  { left: 0; top: 5%; width: 600px; aspect-ratio: 3212 / 2012; --speed: 0.86; --drift: 24px; z-index: 1; }      /* C-QNC */
+.card--6  { left: 0; top: 5%; width: 600px; aspect-ratio: 3216 / 2000; --speed: 0.86; --drift: 24px; z-index: 1; }      /* C-QNC */
 .card--7  { left: 2080px; top: 16%; width: 500px; aspect-ratio: 670 / 372; --speed: 0.86; --drift: -22px; z-index: 1; }        /* BBC */
 .card--9  { left: 2420px; top: 40%; width: 580px; aspect-ratio: 16 / 9; --speed: 1.0; --drift: -18px; z-index: 2; }      /* Shader lab */
+.card--10 { left: 3110px; top: 8%; width: 290px; aspect-ratio: 9 / 16; --speed: 1.0; --drift: 16px; z-index: 2; }         /* Glitchcut */
+.card--11 { left: 3500px; top: 46%; width: 520px; aspect-ratio: 4 / 3; --speed: 1.0; --drift: -20px; z-index: 3; }        /* Fontlab */
 
 /* Left-set hero. The hed sits flush left over the full bleed mesh and blends on
    difference, so it inverts to dark across the bright passages and stays white
@@ -220,7 +223,8 @@ img { display: block; }
 .feature:hover .body { color: var(--ghost); }
 
 /* Work rows: continuous horizontal rules */
-#work .cell { border-bottom: 1px solid var(--line); }
+#work .cell,
+#tools .cell { border-bottom: 1px solid var(--line); }
 #work .cell--feature { border-bottom: 1px solid var(--line); }
 
 /* Sheet: four columns, hairline seams, sections stacked */
@@ -312,6 +316,15 @@ img { display: block; }
 .cell--span3 { grid-column: span 3; }
 .cell--blank { min-height: 0; }
 
+/* Tools: rows of preset plates, one per column of the sheet */
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plate { display: flex; flex-direction: column; gap: 12px; padding: var(--gutter) var(--gutter) 36px; }
+.plate img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.plates--wide .plate img { aspect-ratio: 2 / 1; }
+.plate:hover img { opacity: .82; }
+.plate .meta-line { font-size: 17px; color: var(--ink-soft); letter-spacing: -0.01em; }
+.plate:hover .meta-line { color: var(--ghost); }
+
 .roles { padding: 0; }
 .role {
   display: grid;
@@ -370,6 +383,7 @@ img { display: block; }
   .train { position: relative; left: 0; width: auto; height: auto; display: flex; flex-direction: column; gap: 14px; padding: 0 var(--gutter) 80px; transform: none !important; }
   .card { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: auto !important; display: flex; flex-direction: column; }
   .card img { aspect-ratio: auto; height: auto; order: 2; }
+  .card video { aspect-ratio: 4 / 5; height: auto; order: 2; }
   .card__title { position: static; order: 1; padding: 0 0 12px; font-size: 27px; letter-spacing: -0.032em; }
   .card .pill { font-size: 14px; padding: 5px 6px; }
   .card__title br { display: none; }
@@ -384,6 +398,9 @@ img { display: block; }
   .card--5 { order: 6; }   /* Leadership University */
   .card--9 { order: 7; }   /* Shader lab */
   .card--6 { order: 8; }   /* C-QNC Synth */
+  .card--10 { order: 9; }  /* Glitchcut */
+  .card--11 { order: 10; } /* Fontlab */
+  .plates { grid-template-columns: 1fr 1fr; }
   .train { gap: 36px; }
   .display { font-size: 32px; line-height: 0.95; }
   .display-xl { font-size: 38px; }
@@ -406,6 +423,7 @@ img { display: block; }
   .cell { border-bottom: 1px solid var(--line); }
   .cell--label, .cell--wide, .cell--span3, .cell--span2, .cell--card-wide, .cell--card-full, .cell--feature { grid-column: span 1; }
   .bar__nav { gap: 16px; font-size: 16px; }
+  .plates--wide { grid-template-columns: 1fr; }
   .bar__name { font-size: 24px; }
   /* body copy runs 8px larger on the phone, at the reference's 1.2 leading */
   .body,
