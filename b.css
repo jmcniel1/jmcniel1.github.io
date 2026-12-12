@@ -1,19 +1,28 @@
 /* Variant B. Minimal Collective system applied.
-   Obsidian canvas, Ghost White text, Ash structure. One face, one weight.
-   Hierarchy by size and negative tracking only. 0 radius except pills at 4.5px.
-   Pinned hero with a scroll-driven card train, then a four column hairline sheet. */
+   Black canvas, near-white type, hairline structure. One face, one weight.
+   Hierarchy by size and negative tracking only. No radius, no shadow.
+   Pinned hero with a scroll-driven card train, then a four column hairline sheet.
+
+   Rules are drawn per cell, as a left border, so a cell that spans columns has
+   no rule through it: type never sits on a seam. The sheet is pulled 1px left
+   so the first column's border falls off the page. */
 
 :root {
   --obsidian: #000000;
-  --ash: #5a5a5a;
-  --ash-text: #a8a8a8;
-  --ash-bg: #5a5a5a;      /* Graphite, the reference's second band */
-  --line: rgba(0, 0, 0, .5);  /* half black: a grid under the work, not boxes */
-  --ink-soft: rgba(0, 0, 0, 0.66);
-  --ghost: #ffffff;
+  --ghost: #f2f2f2;                          /* primary type */
+  --ink-soft: rgba(242, 242, 242, .55);      /* secondary labels */
+  --blurb: #a3a3a3;                          /* blurbs and running copy beside a title */
+  --meta: #777777;                           /* meta lines: 4.6:1 on black */
+  --line: rgba(255, 255, 255, .10);          /* every rule */
+  /* old names, still read by project.css and the carousel */
+  --ash: #777777;
+  --ash-text: #a3a3a3;
+  --ash-bg: #000000;
   --font: "Satoshi", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --gutter: clamp(14px, 2.2vw, 32px);
+  --gutter: clamp(14px, 2.2vw, 32px);       /* bar and loader */
+  --pad: 32px;                               /* copy inside a cell */
   --bar: 58px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
 * { box-sizing: border-box; }
@@ -34,109 +43,126 @@ ol { list-style: none; padding: 0; }
 img { display: block; }
 
 .caption { font-size: 16px; line-height: 1.25; letter-spacing: normal; }
-.body { font-size: 20px; line-height: 1.2; letter-spacing: normal; }
-.heading-sm { font-weight: 500; font-size: 23px; line-height: 1.2; letter-spacing: -1px; }
-.heading { font-weight: 500; font-size: 27px; line-height: 1; letter-spacing: -1px; }
-.heading-lg { font-weight: 500; font-size: 32px; line-height: 1; letter-spacing: -1px; }
-.display { font-weight: 500; font-size: 50px; line-height: 0.9; letter-spacing: -1px; }
-.display-xl { font-weight: 500; font-size: 77px; line-height: 1; letter-spacing: -2.25px; }
+.body { font-size: 20px; line-height: 1.3; letter-spacing: normal; }
+.heading-sm { font-weight: 500; font-size: 23px; line-height: 1.2; letter-spacing: -.02em; }
+.heading-lg { font-weight: 500; font-size: 32px; line-height: 1.05; letter-spacing: -.02em; }
+.display { font-weight: 500; font-size: 50px; line-height: .98; letter-spacing: -.02em; }
+.display-xl { font-weight: 500; font-size: 77px; line-height: 1; letter-spacing: -.03em; }
 
-.pill {
-  display: inline-block;
-  border: 1px solid currentColor;
-  border-radius: 4.5px;
-  padding: 4.5px 6.3px;
-  font-size: 13.5px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.date { font-size: 13.5px; text-transform: uppercase; letter-spacing: normal; }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-.ghost {
-  display: block;
-  border: 1px solid var(--ghost);
-  border-radius: 0;
-  padding: 9px 14px;
-  text-align: center;
-  font-size: 23px;
-  line-height: 1;
-  letter-spacing: -0.029em;
-}
-.ghost:hover { background: var(--ghost); color: var(--obsidian); }
+/* One small line of facts, in place of the old outlined chips */
+.meta-line { font-size: 15px; line-height: 1.3; color: var(--meta); letter-spacing: 0; }
 
 /* Bars */
 .bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px var(--gutter);
+  padding: 0 var(--gutter);
 }
 .bar--top {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 20;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  color: var(--obsidian);
   height: var(--bar);
+  color: var(--ghost);
+  background: rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent;
   transition: background .25s ease, border-color .25s ease;
 }
-/* clear while the loop is behind it, solid once the sheets are */
-.bar--top.is-solid { background: var(--ash-bg); border-bottom-color: var(--line); }
-.bar__name { font-weight: 500; font-size: 30px; letter-spacing: -1px; line-height: 1; }
-/* Slow color cycle on the name, the one detail kept from the old site */
+.bar--top.is-solid { background: rgba(0, 0, 0, .78); border-bottom-color: var(--line); }
+.bar__name { display: inline-block; font-weight: 500; font-size: 30px; letter-spacing: -.03em; line-height: 44px; white-space: nowrap; }
+/* Slow color cycle on the name, the one detail kept from the old site.
+   The darker stops are lifted so each holds 3:1 or better on black. */
 @keyframes name-cycle {
   0%    { color: #b8dfee; }
-  12.5% { color: #3340e0; }
+  12.5% { color: #6f7bff; }
   25%   { color: #e8a8e6; }
   37.5% { color: #e04acf; }
   50%   { color: #54d869; }
-  62.5% { color: #e25a26; }
-  75%   { color: #c33a48; }
-  87.5% { color: #9c4ba3; }
+  62.5% { color: #e86a36; }
+  75%   { color: #ee5f6c; }
+  87.5% { color: #c477cc; }
   100%  { color: #b8dfee; }
 }
-.name { color: inherit; }   /* the cycle lives on the project pages, see project.css */
-.name--offset { }
-@media (prefers-reduced-motion: reduce) { .name { animation: none; } }
-.bar__nav { display: flex; gap: 28px; font-weight: 500; font-size: 30px; letter-spacing: -1px; }
-.bar__nav a:hover { color: var(--ghost); }
-.bar--corner {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  border-top: 1px solid var(--ghost);
-  font-size: 27px; letter-spacing: -0.032em; line-height: 1;
-  padding: 18px var(--gutter);
-  background: var(--obsidian);
-  z-index: 6;
+.name { animation: name-cycle 32s linear infinite; }
+.name--offset { animation-delay: -16s; }
+@media (prefers-reduced-motion: reduce) { .name { animation: none; color: #b8dfee; } .name--offset { color: #e8a8e6; } }
+
+/* The toggle is a 44px target; its two rules cross when the sheet is open */
+.bar__toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  margin-right: -5px;
+  position: relative;
+  cursor: pointer;
+  color: inherit;
+}
+.bar__toggle span {
+  position: absolute;
+  left: 5px;
+  width: 34px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.bar__toggle span:first-child { top: 17px; }
+.bar__toggle span:last-child { top: 25px; }
+.bar__toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.bar__toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* ─────────────────────────────────────────────────────────
+   Backdrop: the shader loop, fixed behind the page. Opaque
+   sheets cover it; a script fades it out as Work arrives and
+   back in behind the Tools & Builds head, which is clear.
+   ───────────────────────────────────────────────────────── */
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--obsidian); }
+.hero__mesh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transform: scale(1.06); }
+/* Darkens the loop where the hed sits, so white type holds over its brightest frames */
+.backdrop__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.52) 22%, rgba(0,0,0,.52) 78%, rgba(0,0,0,.25) 100%);
+  /* measured over every 4th frame of the loop: the hed's worst frame holds 3.8:1 at 1440, 8.4:1 at 390 */
 }
 
-/* Hero: 320vh runway, pinned viewport, card train */
-.hero { height: 300vh; position: relative; --band: 200px; }
+/* Hero: 300vh runway, pinned viewport, card train */
+main { position: relative; z-index: 1; }
+.hero { height: 300vh; position: relative; }
 .hero__pin {
   position: sticky;
   top: 0;
   height: 100vh;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
-.hero__mesh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 1; transform: scale(1.06); mix-blend-mode: lighten; }
-.hero__arcs { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .hero__hed {
   position: absolute;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(76vw, 1120px);
-  text-align: center;
+  left: calc(25% + var(--pad));
+  right: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 13.5em;
   font-weight: 500;
-  font-size: clamp(40px, 5.35vw, 77px);
-  line-height: 1;
-  letter-spacing: -0.056em;
+  font-size: clamp(48px, 6.1vw, 88px);
+  line-height: .98;
+  letter-spacing: -.03em;
   color: var(--ghost);
-  mix-blend-mode: difference;
   z-index: 2;
 }
-.hero__scroll { position: absolute; left: 50%; bottom: 100px; transform: translateX(-50%); font-size: 16px; z-index: 2; }
+.hero__caption {
+  position: absolute; right: var(--gutter); bottom: 8px;
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 15px; color: var(--ghost); z-index: 6;
+  text-decoration: underline; text-decoration-color: rgba(242,242,242,.35); text-underline-offset: 4px;
+}
 
 .train {
   position: absolute;
@@ -146,386 +172,209 @@ img { display: block; }
   z-index: 4;
   will-change: transform;
 }
-.card {
-  position: absolute;
-  overflow: hidden;
-  background: var(--obsidian);
-}
-.card img,
-.card video { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.card__title {
-  font-weight: 500;
-  position: absolute; left: 14px; top: 14px;
-  font-size: 27px; line-height: 1; letter-spacing: -0.032em;
-}
-.card__pills { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; }
+.card { position: absolute; display: block; }
+.card > img,
+.card > video { width: 100%; height: auto; aspect-ratio: var(--ar, auto); object-fit: cover; object-position: center top; display: block; background: var(--obsidian); }
+.card__cap { display: block; margin-top: 10px; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+.card__cap .meta-line { margin-left: 8px; }
+.card:hover > img, .card:hover > video { opacity: .85; }
+/* Train cards. Widths fixed, heights follow the source aspect, none overlap, all sit clear of the bottom edge */
+.card--2  { left: 0;      top: 12%; width: 480px; --ar: 1;           --speed: 1.14; --drift: 14px;  z-index: 3; }   /* Rebellions cover */
+.card--0  { left: 827px;  top: 54%; width: 520px; --ar: 1800 / 1131; --speed: 1.14; --drift: -26px; z-index: 3; }   /* Harvard Bass */
+.card--1  { left: 1773px; top: 10%; width: 720px; --ar: 16 / 9;      --speed: 1.14; --drift: -18px; z-index: 3; }   /* Nudge */
+.card--3  { left: 0;      top: 52%; width: 540px; --ar: 16 / 10;     --speed: 1.0;  --drift: -20px; z-index: 2; }   /* Prevoty */
+.card--4  { left: 1470px; top: 36%; width: 680px; --ar: 16 / 9;      --speed: 1.28; --drift: 18px;  z-index: 2; }   /* Imperva */
+.card--5  { left: 2340px; top: 55%; width: 550px; --ar: 3208 / 2008; --speed: 1.14; --drift: -16px; z-index: 3; }   /* Leadership University */
+.card--6  { left: 0;      top: 5%;  width: 600px; --ar: 3216 / 2000; --speed: .86;  --drift: 24px;  z-index: 1; }   /* C-QNC */
+.card--7  { left: 2080px; top: 14%; width: 500px; --ar: 670 / 372;   --speed: .86;  --drift: -22px; z-index: 1; }   /* BBC */
+.card--9  { left: 2420px; top: 38%; width: 580px; --ar: 16 / 9;      --speed: 1.0;  --drift: -18px; z-index: 2; }   /* Shader lab */
+.card--10 { left: 3110px; top: 8%;  width: 290px; --ar: 9 / 16;      --speed: 1.0;  --drift: 16px;  z-index: 2; }   /* Glitchcut */
+.card--11 { left: 3500px; top: 44%; width: 520px; --ar: 4 / 3;       --speed: 1.0;  --drift: -20px; z-index: 3; }   /* Fontlab */
 
-.card__pills--top { top: 14px; bottom: auto; }
-/* Train cards. Widths fixed, heights follow the source aspect, none overlap, all sit below the hed */
-.card--2  { left: 0;      top: 12%; width: 480px; aspect-ratio: 1; --speed: 1.14; --drift: 14px; z-index: 3; }                /* Rebellions cover */
-.card--0  { left: 827px;  top: 61%; width: 520px; aspect-ratio: 1800 / 1131; --speed: 1.14; --drift: -26px; z-index: 3; }      /* Harvard Bass */
-.card--1  { left: 1773px;  top: 10%; width: 720px; aspect-ratio: 16 / 9; --speed: 1.14; --drift: -18px; z-index: 3; }           /* Nudge */
-.card--3  { left: 0; top: 55%; width: 540px; aspect-ratio: 16 / 10; --speed: 1.0; --drift: -20px; z-index: 2; }          /* Prevoty */
-.card--4  { left: 1470px; top: 39%; width: 680px; aspect-ratio: 16 / 9; --speed: 1.28; --drift: 18px; z-index: 2; }           /* Imperva wheel */
-.card--5  { left: 2340px; top: 59%; width: 550px; aspect-ratio: 3208 / 2008; --speed: 1.14; --drift: -16px; z-index: 3; }      /* Leadership University */
-.card--6  { left: 0; top: 5%; width: 600px; aspect-ratio: 3216 / 2000; --speed: 0.86; --drift: 24px; z-index: 1; }      /* C-QNC */
-.card--7  { left: 2080px; top: 16%; width: 500px; aspect-ratio: 670 / 372; --speed: 0.86; --drift: -22px; z-index: 1; }        /* BBC */
-.card--9  { left: 2420px; top: 40%; width: 580px; aspect-ratio: 16 / 9; --speed: 1.0; --drift: -18px; z-index: 2; }      /* Shader lab */
-.card--10 { left: 3110px; top: 8%; width: 290px; aspect-ratio: 9 / 16; --speed: 1.0; --drift: 16px; z-index: 2; }         /* Glitchcut */
-.card--11 { left: 3500px; top: 46%; width: 520px; aspect-ratio: 4 / 3; --speed: 1.0; --drift: -20px; z-index: 3; }        /* Fontlab */
-
-/* Left-set hero. The hed sits flush left over the full bleed mesh and blends on
-   difference, so it inverts to dark across the bright passages and stays white
-   over black. Jamie's call over the critic: it is character, and it reads. */
-.hero, .hero__pin { background-color: var(--ash-bg); }
-.hero__pin { display: flex; flex-direction: column; }
-.hero__stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background-color: var(--ash-bg); }
-
-.hero__caption { position: absolute; right: var(--gutter); bottom: 18px; font-size: 16px; color: var(--ghost); z-index: 6; }
-.hero__caption:hover { color: var(--ghost); }
-
-/* Featured two-up, built on the reference's editorial block: image, a tag row,
-   a large title, and a second column that sits lower and lags as it scrolls in. */
-.cell--feature {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  padding: 0;
-  align-items: start;
-}
-.feature {
-  display: flex;
-  flex-direction: column;
-  padding: var(--gutter) var(--gutter) 40px;
-  will-change: transform;
-}
-.feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-.feature:hover img { opacity: .88; }
-.feature__meta { display: flex; align-items: center; gap: 9px; margin-top: 18px; }
-.feature__title {
-  font-weight: 500;
-  font-size: 50px;
-  line-height: 0.95;
-  letter-spacing: -1px;
-  margin-top: 16px;
-}
-.feature .body { margin-top: 12px; color: var(--ink-soft); max-width: 30em; }
-
-
-/* Hover turns the whole block white, borders included, as the reference does */
-.cell--card,
-.feature { transition: color .2s ease; }
-.cell--card:hover,
-.feature:hover { color: var(--ghost); }
-.cell--card:hover .meta-line,
-.cell--card:hover .body,
-.feature:hover .body { color: var(--ghost); }
-
-/* Work rows: continuous horizontal rules */
-#work .cell,
-#tools .cell { border-bottom: 1px solid var(--line); }
-#work .cell--feature { border-bottom: 1px solid var(--line); }
-
-/* Sheet: four columns, hairline seams, sections stacked */
-.sheet,
-.menu,
-.hero__stage,
-.loader__sheet {
-  background-image: linear-gradient(to right,
-    transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%,
-    transparent 25%, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%,
-    transparent 50%, transparent calc(75% - 1px), var(--line) calc(75% - 1px), var(--line) 75%,
-    transparent 75%);
-}
-
+/* ─────────────────────────────────────────────────────────
+   Sheet: four columns, a hairline on each cell's left edge
+   ───────────────────────────────────────────────────────── */
 .sheet {
-  overflow: hidden;
-  background-color: var(--ash-bg);
-  color: var(--obsidian);
-  border-color: var(--line);
-  scroll-margin-top: var(--bar);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
   position: relative;
   z-index: 5;
-}
-
-.cell {
-  min-width: 0;
-  padding: 0;
-  min-height: 200px;
-}
-/* Work sat on three columns; four puts its seams on the page grid. */
-.sheet--full { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cell--head {
-  grid-column: 1 / -1;
-  padding: 45px var(--gutter) 40px;
-}
-.cell--head .body { margin-top: 14px; max-width: 30em; color: var(--ink-soft); }
-.sheet::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: var(--ash-bg); }
-.cell--label { padding: 45px var(--gutter) 54px; }
-.cell--label .display-xl {
-  margin-left: -2px;
-  font-size: clamp(38px, calc((25vw - 2 * var(--gutter)) / 4.8), 77px);
-}
-.cell--label .body { margin-top: 14px; max-width: 22em; font-size: 20px; color: var(--ink-soft); }
-.textlink { display: inline-block; margin-top: 28px; font-size: 20px; border-bottom: 1px solid var(--obsidian); padding-bottom: 2px; }
-.textlink:hover { color: var(--ghost); border-color: var(--ghost); }
-.textlink--foot { margin-top: 0; font-size: 15px; }
-.cell--links { display: flex; flex-direction: column; gap: 4px; padding: 22px var(--gutter) 45px; }
-.cell--links .textlink { margin-top: 0; align-self: flex-start; }
-.cell--card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: var(--gutter) var(--gutter) 40px;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-left: -1px;
+  background-color: var(--obsidian);
+  color: var(--ghost);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--bar);
 }
-.cell--card .heading-lg,
-.cell--card .meta-line,
-.cell--card .body { padding: 0; }
-.cell--card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 16px; }
-.cell--card-wide img { aspect-ratio: 8 / 3; object-position: left center; }
-.cell--card:hover img { opacity: .82; }
-.cell--card .heading-lg { order: 1; }
-.cell--card .meta-line { order: 2; font-size: 17px; color: var(--ink-soft); letter-spacing: -0.01em; }
-.cell--card .body { order: 3; margin-top: 8px; color: var(--ink-soft); max-width: 30em; font-size: 19px; line-height: 1.2; }
-.cell--card .body { order: 3; }
-.cell--card img { order: 0; }
+.sheet > * { border-left: 1px solid var(--line); }
+.sheet + .sheet,
+.foot { margin-top: -1px; }
 
-.cell--card-wide { grid-column: span 2; }
-
-.cell--card img[src*="app-dubrovnik"] { transform: scale(1.02); object-position: left center; }
-.cell--card img[src*="hb-poster-yellow"] { object-position: center top; }
-.cell--card img[src*="web-hero"] { object-position: left center; }
-.cell--card img[src*="overview-wheel"] { object-position: right center; }
-
-.cell--card-full { grid-column: 2 / -1; }
-.cell--card-full img { aspect-ratio: 21 / 9; object-position: center 62%; }
-
-.cell--action { display: flex; align-items: flex-start; justify-content: stretch; padding: 18px var(--gutter) 45px; }
-.cell--action .ghost { width: 100%; }
-.cell--stack { flex-direction: column; gap: 9px; }
-.cell--wide { grid-column: span 2; padding: 45px var(--gutter) 72px; }
-.cell--wide .display { max-width: 20em; margin-top: -0.06em; }
-.cell--wide .body { margin-top: 28px; max-width: 40em; font-size: 19px; }
+.cell { min-width: 0; padding: 0; min-height: 200px; }
+.cell--head { grid-column: 1 / -1; padding: 45px var(--pad) 40px; }
+.cell--head .body,
+.cell--label .body { margin-top: 14px; max-width: 30em; color: var(--blurb); }
+.cell--label { padding: 45px var(--pad) 54px; }
+.cell--label .display-xl { margin-left: -2px; font-size: clamp(38px, calc((25vw - 2 * var(--pad)) / 4.6), 77px); }
+.cell--label .body { max-width: 22em; font-size: 19px; }
 .cell--span2 { grid-column: span 2; }
 .cell--span3 { grid-column: span 3; }
-.cell--blank { min-height: 0; }
+.cell--span4 { grid-column: 1 / -1; }
 
-/* Tools: rows of preset plates, one per column of the sheet */
-.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.plate { display: flex; flex-direction: column; gap: 12px; padding: var(--gutter) var(--gutter) 36px; }
-.plate img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.plates--wide .plate img { aspect-ratio: 2 / 1; }
-.plate:hover img { opacity: .82; }
-.plate .meta-line { font-size: 17px; color: var(--ink-soft); letter-spacing: -0.01em; }
+/* Rows in Work and Tools carry a continuous rule underneath */
+#work > .cell,
+#tools > .cell { border-bottom: 1px solid var(--line); }
+
+/* Media: flush to the cell's edges, so a plate covers the seams it spans */
+.media { display: block; overflow: hidden; background: #0a0a0a; }
+.media > img,
+.media > video { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 0; }
+.media--16x9 { aspect-ratio: 16 / 9; }
+.media--4x3 { aspect-ratio: 4 / 3; }
+.media--2x1 { aspect-ratio: 2 / 1; }
+
+/* Cards: media, then title, meta line, blurb, all inside the cell's own span */
+.cell--card { display: flex; flex-direction: column; overflow: hidden; }
+.cell__text { display: flex; flex-direction: column; gap: 6px; padding: 22px var(--pad) 40px; max-width: calc(60ch + 2 * var(--pad)); }
+.cell__text .body { margin-top: 6px; font-size: 19px; line-height: 1.3; color: var(--blurb); }
+.cell--card:hover .media > img { opacity: .85; }
+.cell--card:hover .body { color: var(--ghost); }
+
+/* The Rebellions lead: four columns at 16:9, a larger title */
+.cell--lead .heading-lg { font-size: 50px; line-height: .98; letter-spacing: -.025em; }
+.cell--lead .cell__text { padding-top: 26px; }
+/* A single column beside a wider card: the media takes the spare height */
+.cell--tall .media { flex: 1 1 auto; min-height: 280px; }
+.cell--tall .media > img { object-position: center 30%; }
+
+.cell--card img[src*="overview-logo"] { object-position: center; }
+.cell--card img[src*="app-dubrovnik"] { object-position: left center; }
+
+/* Tools: the live canvas, one row of tools, then preset plates */
+.cell--canvas { position: relative; grid-column: 1 / -1; min-height: 0; }
+.cell--canvas::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+  pointer-events: none;
+}
+.lab__name,
+.lab__open {
+  position: absolute; bottom: 14px; z-index: 2;
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 15px; line-height: 1.25; color: var(--ghost);
+}
+.lab__name { left: var(--pad); }
+.lab__open { right: var(--pad); text-decoration: underline; text-decoration-color: rgba(242,242,242,.45); text-underline-offset: 4px; }
+.lab__open:hover { text-decoration-color: var(--ghost); }
+
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
+.plates > .plate:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+.plate { display: flex; flex-direction: column; }
+.plate .meta-line { padding: 12px var(--pad) 28px; }
+.plate:hover .media > img { opacity: .85; }
 .plate:hover .meta-line { color: var(--ghost); }
 
+/* The Tools head is clear: the backdrop shows through it. The rest of that sheet stays black. */
+#tools { background-color: transparent; }
+#tools > .cell { background-color: var(--obsidian); }
+#tools > .cell--head { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.25)); }
+
+/* About */
+.cell--wide { padding: 45px var(--pad) 72px; }
+.cell--wide .display { max-width: 20em; margin-top: -.06em; }
+.cell--wide .body { margin-top: 28px; max-width: 60ch; font-size: 19px; color: var(--blurb); }
+
+/* Experience */
 .roles { padding: 0; }
 .role {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 0;
   align-items: center;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
-.role > span { padding: 0 var(--gutter); }
+.role > span { padding: 0 var(--pad); }
 .role__title, .role__date { font-size: 17px; color: var(--ink-soft); }
-.role__date { text-align: right; font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
-.role:last-child { border-bottom: 0; }
+.role__date { text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.roles > ol:last-child .role:last-child,
+.roles__earlier .role:last-child { border-bottom: 0; }
+.roles__earlier > summary { display: none; }
 
+/* One quote, large, its opening mark hung into the margin */
+.quote { padding: 54px var(--pad) 64px; margin: 0; }
+.quote__text { font-size: 48px; line-height: 1.08; letter-spacing: -.025em; max-width: 19em; text-indent: -.36em; }
+.quote__by { margin-top: 22px; font-size: 17px; color: var(--ink-soft); }
 
-.quotes { padding: 0; }
-.quote { padding: 36px var(--gutter) 54px; border-bottom: 1px solid var(--line); margin: 0; }
-.quote:last-child { border-bottom: 0; }
-.quote__text { font-size: 31.5px; line-height: 1.1; letter-spacing: -1px; max-width: 22em; text-indent: -0.38em; }
-.quote__by { margin-top: 18px; font-size: 17px; color: var(--ink-soft); }
+/* Text links: underlined, 44px tall to the touch */
+.textlink {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 20px; color: var(--ghost);
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: rgba(242,242,242,.4); text-underline-offset: 5px;
+}
+.textlink:hover { text-decoration-color: var(--ghost); }
+.textlink--foot { font-size: 15px; }
 
 /* Footer: one ruled row */
-.foot .cell { min-height: 0; padding: 18px var(--gutter) 22px; display: flex; align-items: baseline; }
-.foot .caption { font-size: 15px; color: var(--ink-soft); padding: 0; }
-.foot a.caption:hover { color: var(--ghost); }
-.sheet a.textlink { color: var(--obsidian); }
+.foot .cell { min-height: 0; padding: 8px var(--pad) 10px; display: flex; align-items: center; }
+.foot .caption { font-size: 15px; color: var(--ink-soft); }
 
-/* Work cells draw a bottom border on every row, including the last, which would
-   sit directly above the next sheet's top border. Pull the sheet up by that one
-   pixel so the two land on the same line instead of stacking into a 2px rule. */
-.sheet + .sheet,
-.foot { margin-top: -1px; }
-
-@media (max-width: 900px) {
-  .sheet .cell--blank { display: none; }
-  .hero { height: auto; }
-  .hero__pin { position: relative; top: 0; display: block; height: auto; min-height: 0; padding-bottom: 40px; }
-  .hero__stage { position: static; overflow: visible; }
-  .hero__hed { position: relative; left: 0; top: 0; transform: none; width: auto; margin: 80px var(--gutter) 40px; text-align: left; }
-  .hero__scroll { display: none; }
-  .hero { height: auto; }
-  .hero__pin { height: auto; }
-  .hero__hed { position: relative; top: auto; left: auto; transform: none; width: auto; margin: 56px var(--gutter) 32px; text-align: left; font-size: clamp(38px, 10vw, 56px); }
-  .hero__caption { display: none; }
-  /* A full screen of the loop, then the cards flow beneath it */
-  .hero__stage { position: relative; padding-top: 100vh; }
-  .hero__mesh { display: block; height: 100vh; bottom: auto; }
-  .hero__hed {
-    position: absolute; top: 124px; left: var(--gutter); right: var(--gutter);
-    width: auto; margin: 0; transform: none;
-    mix-blend-mode: normal; color: var(--obsidian);
-  }
-  /* the desktop rule pins bottom too; leaving both stretched it down the whole stage */
-  .hero__caption { display: block; position: absolute; top: calc(100vh - 40px); bottom: auto; right: var(--gutter); }
-  .card { background: transparent; color: var(--obsidian); }
-  .train { position: relative; left: 0; width: auto; height: auto; display: flex; flex-direction: column; gap: 14px; padding: 0 var(--gutter) 80px; transform: none !important; }
-  .card { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: auto !important; display: flex; flex-direction: column; }
-  .card img { aspect-ratio: auto; height: auto; order: 2; }
-  .card video { aspect-ratio: 4 / 5; height: auto; order: 2; }
-  .card__title { position: static; order: 1; padding: 0 0 12px; font-size: 27px; letter-spacing: -0.032em; }
-  .card .pill { font-size: 14px; padding: 5px 6px; }
-  .card__title br { display: none; }
-  .card__pills { position: static; order: 3; padding: 12px 0 0; }
-  /* Mobile train: one Imperva, no BBC or Gravity, and Jamie's running order */
-  .card--7 { display: none; }   /* BBC, desktop only */
-  .card--2 { order: 1; }   /* Rebellions */
-  .card--1 { order: 2; }   /* Nudge */
-  .card--0 { order: 3; }   /* Music */
-  .card--4 { order: 4; }   /* Imperva */
-  .card--3 { order: 5; }   /* Prevoty */
-  .card--5 { order: 6; }   /* Leadership University */
-  .card--9 { order: 7; }   /* Shader lab */
-  .card--6 { order: 8; }   /* C-QNC Synth */
-  .card--10 { order: 9; }  /* Glitchcut */
-  .card--11 { order: 10; } /* Fontlab */
-  .plates { grid-template-columns: 1fr 1fr; }
-  .train { gap: 36px; }
-  .display { font-size: 32px; line-height: 0.95; }
-  .display-xl { font-size: 38px; }
-  .bar--corner { position: relative; }
-  .sheet, .sheet--full { grid-template-columns: 1fr 1fr; }
-  .cell--head { grid-column: span 2; }
-  .cell--label { grid-column: span 2; min-height: 0; }
-  .cell--wide, .cell--span3, .cell--span2 { grid-column: span 2; }
-  .cell--feature { grid-column: span 2; grid-template-columns: 1fr; }
-
-  .feature + .feature { margin-top: 0; transform: none !important; }
-  .feature__title { font-size: 32px; }
-  .role { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
-  .role .heading-sm { grid-column: 1 / -1; }
-  .role__date { text-align: left; }
-}
-@media (max-width: 560px) {
-  .sheet, .sheet--full { grid-template-columns: 1fr; }
-  .cell--head { grid-column: span 1; }
-  .cell { border-bottom: 1px solid var(--line); }
-  .cell--label, .cell--wide, .cell--span3, .cell--span2, .cell--card-wide, .cell--card-full, .cell--feature { grid-column: span 1; }
-  .bar__nav { gap: 16px; font-size: 16px; }
-  .plates--wide { grid-template-columns: 1fr; }
-  .bar__name { font-size: 24px; }
-  /* body copy runs 8px larger on the phone, at the reference's 1.2 leading */
-  .body,
-  .cell--label .body { font-size: 26px; line-height: 1.2; }
-  .cell--card .body,
-  .cell--wide .body { font-size: 25px; line-height: 1.2; }
-  .textlink { font-size: 22px; }
-  .caption { font-size: 18px; line-height: 1.25; }
+/* Arrival: a plate opens from the top once, the image settles from 1.04.
+   The observer watches the host; only the .media inside it is clipped, so the
+   observed box is never clipped ( a clipped target never reports intersecting ). */
+.can-reveal .reveal .media { transition: clip-path .7s var(--ease-out); }
+.can-reveal .reveal .media > * { transition: transform .7s var(--ease-out), opacity .2s ease; }
+.can-reveal .reveal:not(.is-in) .media { clip-path: inset(12% 0 0 0); }
+.can-reveal .reveal:not(.is-in) .media > * { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .can-reveal .reveal .media { clip-path: none !important; transition: none; }
+  .can-reveal .reveal .media > * { transform: none !important; transition: none; }
 }
 
 /* ─────────────────────────────────────────────────────────
-   Loader and overlay menu, built on the reference's pattern:
-   the wordmark held against a column rule with a word rolling
-   beside it, then a full sheet of links on the same grid.
+   Loader: the name and a rolling word, held either side of
+   the center rule. Plain type on black: same size, one
+   baseline, the name in the bar's color cycle.
    ───────────────────────────────────────────────────────── */
-
 .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: transparent;
   display: grid;
   place-items: center stretch;
+  background-color: var(--obsidian);
+  background-image: linear-gradient(to right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%, transparent 50%);
   transition: opacity .5s ease, visibility .5s ease;
 }
-/* What the holes look onto. Black under the mesh, so the letters read even
-   before the video has a frame to give. */
-.loader__back { position: absolute; inset: 0; background: #000; overflow: hidden; }
-.loader__vid { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* The sheet is the page cover. The mask cuts the lockup out of it. */
-.loader__sheet {
-  position: absolute;
-  inset: 0;
-  background-color: var(--ash-bg);
-}
-/* Pinned to the loader's top-left so its user units are viewport pixels. */
-.loader__cut { position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: visible; pointer-events: none; }
-.loader .bl { display: inline-block; width: 0; height: 0; }
-/* Only once the mask is known to work does the lockup stop drawing as ink. */
-.loader.is-cut .loader__sheet {
-  -webkit-mask-image: url(#loader-cut);
-  mask-image: url(#loader-cut);
-}
-.loader.is-cut .loader__inner { visibility: hidden; }
 .loader.is-done { opacity: 0; visibility: hidden; }
 .loader__inner {
-  position: relative;
-  /* Straddles the centre rule: the grid is the separator, so there is no pipe. */
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
   font-weight: 500;
   font-size: 50px;
-  letter-spacing: -1px;
-  line-height: 1;
-  color: var(--obsidian);
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  color: var(--ghost);
 }
-.loader__name { justify-self: end; padding-right: var(--gutter); line-height: 1.25; }
-.loader__roll {
-  display: block;
-  overflow: hidden;
-  /* Room for the descender on "synths": a 1em box clips it. */
-  height: 1.25em;
-  padding-left: var(--gutter);
-}
-.loader__word { display: block; line-height: 1.25; transition: transform .56s cubic-bezier(.4,0,.2,1), opacity .56s ease; }
-.loader__word.is-out { transform: translateY(-100%); opacity: 0; }
-.loader__word.is-in { transform: translateY(100%); opacity: 0; transition: none; }
+/* Both halves are the same box: one line, 1.25em tall, clipped. Same box, same baseline. */
+.loader__name,
+.loader__roll { display: block; height: 1.25em; line-height: 1.25; overflow: hidden; white-space: nowrap; }
+.loader__name { justify-self: end; padding-right: var(--gutter); }
+.loader__roll { padding-left: var(--gutter); }
+.loader__word { display: block; transition: transform .56s cubic-bezier(.4,0,.2,1); }
+.loader__word.is-out { transform: translateY(-100%); }
+.loader__word.is-in { transform: translateY(100%); transition: none; }
 
-/* Toggle, two rules that cross when the sheet is open */
-.bar__toggle {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  width: 34px;
-  height: 22px;
-  position: relative;
-  cursor: pointer;
-  color: inherit;
-}
-.bar__toggle span {
-  position: absolute;
-  left: 0;
-  width: 34px;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform .3s ease, opacity .3s ease;
-}
-.bar__toggle span:first-child { top: 6px; }
-.bar__toggle span:last-child { top: 14px; }
-.bar__toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-.bar__toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-
+/* Overlay menu: links on columns 3 and 4, one rule at the center */
 .menu {
   position: fixed;
   inset: var(--bar) 0 0 0;
   z-index: 90;
-  background-color: var(--ash-bg);
-  color: var(--obsidian);
+  background-color: var(--obsidian);
+  background-image: linear-gradient(to right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%, transparent 50%);
+  color: var(--ghost);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: start;
@@ -540,7 +389,6 @@ img { display: block; }
   transform: translateY(0);
   transition: transform .62s cubic-bezier(.65, 0, .35, 1), visibility 0s;
 }
-/* the rows arrive after the sheet lands, one behind the next */
 .menu__primary a,
 .menu__secondary a {
   opacity: 0;
@@ -559,44 +407,88 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .menu, .menu__primary a, .menu__secondary a { transition: none; }
 }
-.menu__primary {
-  grid-column: 3 / -1;
-  display: flex;
-  flex-direction: column;
-}
-.menu__primary a {
-  font-weight: 500;
-  font-size: 77px;
-  line-height: 1;
-  letter-spacing: -2.25px;
-  padding: 0 var(--gutter) 6px;
-}
-.menu__secondary {
-  grid-column: 3 / -1;
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.menu__secondary a {
-  font-weight: 500;
-  font-size: 30px;
-  line-height: 1.2;
-  letter-spacing: -1px;
-  padding: 0 var(--gutter);
-}
-.menu a:hover { color: var(--ghost); }
+.menu__primary { grid-column: 3 / -1; display: flex; flex-direction: column; }
+.menu__primary a { font-weight: 500; font-size: 77px; line-height: 1; letter-spacing: -.03em; padding: 0 var(--pad) 6px; }
+.menu__secondary { grid-column: 3 / -1; margin-top: 45px; display: flex; flex-direction: column; }
+.menu__secondary a { display: flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 30px; line-height: 1.2; letter-spacing: -.03em; padding: 0 var(--pad); }
+.menu a:hover { color: var(--ink-soft); }
 
-@media (max-width: 900px) {
-  /* the lockup is wider than a phone: it starts at the gutter, not the rule */
-  /* half a phone is 181px of room: the name only fits at 28 */
+/* ─────────────────────────────────────────────────────────
+   Tablet: two columns, no train
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .hero { height: 100svh; }
+  .hero__pin { position: relative; height: 100%; }
+  .hero__hed { left: var(--pad); right: var(--pad); top: auto; bottom: 88px; transform: none; font-size: clamp(40px, 7.4vw, 64px); }
+  .hero__caption { right: auto; left: var(--pad); bottom: 20px; }
+  /* the Work sheet lists the same projects straight after, so the train goes */
+  .train { display: none; }
+
+  .sheet { grid-template-columns: 1fr 1fr; }
+  .cell--head, .cell--label, .cell--span3, .cell--span4, .cell--canvas, .cell--tall { grid-column: 1 / -1; }
+  .cell--label { min-height: 0; padding-bottom: 32px; }
+  .cell--tall .media { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .plates { grid-template-columns: 1fr 1fr; }
+  .plates > .plate { border-left: 0; }
+  .plates > .plate:nth-child(even) { border-left: 1px solid var(--line); }
+  .plates--wide { grid-template-columns: 1fr; }
+  .plates--wide > .plate:nth-child(even) { border-left: 0; }
+  .display { font-size: 38px; }
+  .display-xl { font-size: 56px; }
+  .role { grid-template-columns: 1fr auto; grid-template-areas: "co date" "title title"; row-gap: 4px; }
+  .role .heading-sm { grid-area: co; }
+  .role__date { grid-area: date; }
+  .role__title { grid-area: title; }
   .loader__inner { font-size: 28px; }
-  .menu {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 40px 0;
-  }
+  .menu { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; background-image: none; }
   .menu__primary, .menu__secondary { grid-column: 1; }
-  .menu__primary a { font-size: 44px; letter-spacing: -1px; }
+  .menu__primary a { font-size: 44px; }
+  .menu__secondary { margin-top: 0; }
   .menu__secondary a { font-size: 20px; }
+}
+
+/* ─────────────────────────────────────────────────────────
+   Phone: one column, no vertical rules ( every border falls
+   off the page edge ), phone type, a 44px bar
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root { --pad: 20px; --bar: 44px; --gutter: 20px; }
+  .bar__name { font-size: 15px; letter-spacing: -.01em; }
+  .bar--top { background: rgba(0, 0, 0, .62); }
+  .hero__hed { font-size: clamp(38px, 10.6vw, 46px); line-height: 1; bottom: 84px; }
+  /* the hed sits low on a phone, so the scrim runs up from the bottom */
+  .backdrop__scrim { background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.7) 42%, rgba(0,0,0,.15) 75%, rgba(0,0,0,.1) 100%); }
+
+  .sheet { grid-template-columns: 1fr; }
+  .sheet > * { grid-column: 1 / -1; }
+  .cell { min-height: 0; }
+  .foot .cell, #about > .cell, #experience > .cell { border-bottom: 1px solid var(--line); }
+  .foot .cell:last-child { border-bottom: 0; }
+  .cell--head, .cell--label { padding: 40px var(--pad) 28px; }
+  .display-xl, .cell--label .display-xl { font-size: 44px; }
+  .display { font-size: 32px; line-height: 1.05; }
+  .heading-lg, .cell--lead .heading-lg { font-size: 32px; line-height: 1.05; letter-spacing: -.02em; }
+  .body, .cell--label .body, .cell__text .body, .cell--wide .body { font-size: 19px; line-height: 1.4; }
+  .cell__text { padding: 18px var(--pad) 32px; }
+  .plates { grid-template-columns: 1fr 1fr; }
+  .plates--wide { grid-template-columns: 1fr; }
+  .plate .meta-line { padding: 10px 12px 20px; }
+  .cell--wide { padding: 36px var(--pad) 44px; }
+  .quote { padding: 40px var(--pad) 48px; }
+  .quote__text { font-size: 28px; line-height: 1.12; }
+  .lab__name { left: var(--pad); bottom: 4px; }
+  .lab__open { right: var(--pad); bottom: 4px; }
+  .roles__earlier > summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 56px;
+    padding: 0 var(--pad); font-size: 17px; color: var(--ghost); cursor: pointer; list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .roles__earlier > summary::-webkit-details-marker { display: none; }
+  .roles__earlier > summary::after { content: "+"; font-size: 22px; color: var(--ink-soft); }
+  .roles__earlier[open] > summary::after { content: "\2212"; }
+  .roles__earlier[open] > summary { border-bottom: 1px solid var(--line); }
+  .role > span { padding: 0 var(--pad); }
+  .role__title, .role__date { font-size: 15px; }
+  .textlink { font-size: 19px; }
+  .menu__primary a { font-size: 40px; padding-bottom: 4px; }
 }

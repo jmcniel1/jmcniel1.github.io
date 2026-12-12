@@ -22,39 +22,22 @@
 
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="b.css?v=b262806c" />
+  <link rel="stylesheet" href="b.css?v=8be69627" />
 </head>
 <body>
   <div class="loader" id="loader">
-    <!-- The ash sheet is what covers the page. The lockup below lays itself out
-         in HTML, and its rects are mirrored into the mask, so the words are a
-         hole through the sheet onto the hero video rather than ink on top. -->
-    <div class="loader__back">
-      <video class="loader__vid" src="assets/shader/mesh-bg.mp4?v=9cbe1570" poster="assets/shader/mesh-poster.jpg"
-             autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-    <div class="loader__sheet" id="loader-sheet"></div>
-    <svg class="loader__cut" id="loader-cut-svg" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="loader-roll-clip" clipPathUnits="userSpaceOnUse">
-          <rect id="cut-clip" x="0" y="0" width="0" height="0" />
-        </clipPath>
-        <mask id="loader-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="0" height="0">
-          <rect id="cut-fill" x="0" y="0" width="100%" height="100%" fill="#fff" />
-          <text id="cut-name" fill="#000">Jamie McNiel</text>
-          <rect id="cut-rule" fill="#000" />
-          <g clip-path="url(#loader-roll-clip)"><text id="cut-word" fill="#000">brands</text></g>
-        </mask>
-      </defs>
-    </svg>
     <div class="loader__inner" id="loader-inner">
-      <span class="loader__name" id="loader-name">Jamie McNiel<i class="bl"></i></span>
-      <span class="loader__roll" id="loader-rollbox"><span class="loader__word" id="loader-word">brands<i class="bl"></i></span></span>
+      <span class="loader__name name" id="loader-name">Jamie McNiel</span>
+      <span class="loader__roll" id="loader-rollbox"><span class="loader__word" id="loader-word">brands</span></span>
     </div>
   </div>
   <!-- An introduction, not a toll gate: it plays once a session. Inline here so
-       a repeat visit never paints it. -->
-  <script>try{if(sessionStorage.getItem('seen-loader')==='1'){document.getElementById('loader').remove();}}catch(e){}</script>
+       a repeat visit never paints it. The reveal flag is set here too, before
+       first paint, so plates never flash open and then shut. -->
+  <script>
+    try{if(sessionStorage.getItem('seen-loader')==='1'){document.getElementById('loader').remove();}}catch(e){}
+    if('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('can-reveal');}
+  </script>
 
   <div class="menu" id="menu" hidden>
     <nav class="menu__primary" aria-label="Sections">
@@ -77,106 +60,141 @@
     </button>
   </header>
 
+  <!-- The shader loop sits behind the whole page. It fades out as Work arrives
+       and returns behind the Tools & Builds head. -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <video class="hero__mesh" data-src="assets/shader/mesh-bg.mp4?v=9cbe1570" poster="assets/shader/mesh-poster.jpg" muted loop playsinline preload="none"></video>
+    <div class="backdrop__scrim"></div>
+  </div>
+
   <main id="top">
     <!-- Pinned hero. The card train slides right to left as the page scrolls. -->
     <section class="hero">
       <div class="hero__pin">
         <div class="hero__stage">
-        <video class="hero__mesh" data-src="assets/shader/mesh-bg.mp4?v=9cbe1570" poster="assets/shader/mesh-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <h1 class="hero__hed">Brand, product and web design for security software, AI silicon and music</h1>
-        <a class="hero__caption" href="https://shader-lab-five.vercel.app">Shader lab, WebGL, 2026</a>
+        <a class="hero__caption" href="#tools">Shader lab, WebGL, 2026</a>
         <div class="train" id="train">
-          <a class="card card--2" href="projects/rebellions.html"><img src="assets/rebellions/carousel-1-cover.jpg" alt="" /><span class="card__pills"><span class="pill">Brand</span><span class="pill">Social</span></span></a>
-          <a class="card card--0" href="projects/music.html"><img src="assets/music/hb-gradient.jpg" alt="" /><span class="card__pills"><span class="pill">Identity</span><span class="pill">Posters</span></span></a>
-          <a class="card card--1" href="projects/nudge-security.html"><img src="assets/nudge/work-bento-2026.jpg" alt="" /><span class="card__pills"><span class="pill">Brand</span><span class="pill">Product</span></span></a>
-          <a class="card card--3" href="projects/prevoty.html"><img src="assets/prevoty/brand-bento.jpg" alt="" /><span class="card__title">Prevoty</span><span class="card__pills"><span class="pill">Brand</span></span></a>
-          <a class="card card--4" href="projects/imperva.html"><img src="assets/imperva/video/overview-logo.jpg" alt="" /><span class="card__title">Imperva</span><span class="card__pills"><span class="pill">Product</span><span class="pill">Data</span></span></a>
-          <a class="card card--5" href="projects/leadership-university.html"><img src="assets/leadu/app-dubrovnik.jpg" alt="" /><span class="card__title">Leadership University</span><span class="card__pills"><span class="pill">Web</span></span></a>
-          <a class="card card--6" href="projects/c-qnc-synth.html"><img src="assets/cqnc/synth-app.jpg" alt="" /><span class="card__title">C-QNC Synth</span><span class="card__pills"><span class="pill">Instrument</span></span></a>
-          <a class="card card--7" href="projects/bbc-worldwide.html"><img src="assets/bbc-wwd/01_dino_home.jpg" alt="" /><span class="card__pills card__pills--top"><span class="pill">BBC</span><span class="pill">Digital</span></span></a>
-          <a class="card card--9" href="https://shader-lab-five.vercel.app"><img src="assets/shader/lab-card.jpg" alt="" /><span class="card__title">Shader lab</span><span class="card__pills"><span class="pill">Generative</span></span></a>
-          <a class="card card--10" href="https://shader-lab-five.vercel.app/#glitchcut"><video src="assets/glitchcut/glitchcut-loop.mp4?v=cbe19e91" poster="assets/glitchcut/glitchcut-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__title">Glitchcut</span><span class="card__pills"><span class="pill">Video</span></span></a>
-          <a class="card card--11" href="https://fontlab-type.vercel.app"><img src="assets/fontlab/fontlab-app.jpg" alt="" /><span class="card__pills"><span class="pill">Type</span></span></a>
+          <a class="card card--2" href="projects/rebellions.html"><img src="assets/rebellions/carousel-1-cover.jpg" alt="" /><span class="card__cap">Rebellions<span class="meta-line">Brand, social</span></span></a>
+          <a class="card card--0" href="projects/music.html"><img src="assets/music/hb-gradient.jpg" alt="" /><span class="card__cap">Music<span class="meta-line">Identity, posters</span></span></a>
+          <a class="card card--1" href="projects/nudge-security.html"><img src="assets/nudge/work-bento-2026.jpg" alt="" /><span class="card__cap">Nudge Security<span class="meta-line">Brand, product</span></span></a>
+          <a class="card card--3" href="projects/prevoty.html"><img src="assets/prevoty/brand-bento.jpg" alt="" /><span class="card__cap">Prevoty<span class="meta-line">Brand</span></span></a>
+          <a class="card card--4" href="projects/imperva.html"><img src="assets/imperva/video/overview-logo.jpg" alt="" /><span class="card__cap">Imperva<span class="meta-line">Product, data</span></span></a>
+          <a class="card card--5" href="projects/leadership-university.html"><img src="assets/leadu/app-dubrovnik.jpg" alt="" /><span class="card__cap">Leadership University<span class="meta-line">Web</span></span></a>
+          <a class="card card--6" href="projects/c-qnc-synth.html"><img src="assets/cqnc/synth-app.jpg" alt="" /><span class="card__cap">C-QNC Synth<span class="meta-line">Instrument</span></span></a>
+          <a class="card card--7" href="projects/bbc-worldwide.html"><img src="assets/bbc-wwd/01_dino_home.jpg" alt="" /><span class="card__cap">BBC Worldwide<span class="meta-line">Digital</span></span></a>
+          <a class="card card--9" href="https://shader-lab-five.vercel.app"><img src="assets/shader/lab-card.jpg" alt="" /><span class="card__cap">Shader lab<span class="meta-line">Generative</span></span></a>
+          <a class="card card--10" href="https://shader-lab-five.vercel.app/#glitchcut"><video src="assets/glitchcut/glitchcut-loop.mp4?v=cbe19e91" poster="assets/glitchcut/glitchcut-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Glitchcut<span class="meta-line">Video</span></span></a>
+          <a class="card card--11" href="https://fontlab-type.vercel.app"><img src="assets/fontlab/fontlab-app.jpg" alt="" /><span class="card__cap">Fontlab<span class="meta-line">Type</span></span></a>
         </div>
         </div>
       </div>
     </section>
 
-    <!-- Four column hairline sheet -->
-    <section id="work" class="sheet sheet--full">
-
+    <!-- Four column hairline sheet: a four column lead, a three column card
+         beside a tall one, then a full row of four. -->
+    <section id="work" class="sheet">
       <div class="cell cell--head">
         <h2 class="display-xl">Work</h2>
         <p class="body">Seven projects, 2012 to 2026.</p>
       </div>
-      <div class="cell cell--feature">
-        <a class="feature" href="projects/rebellions.html">
-          <img src="assets/rebellions/feature-16x9.jpg" alt="" />
-          <span class="feature__meta"><span class="pill">Brand</span><span class="pill">Social</span><span class="date">2026 to now</span></span>
-          <span class="feature__title">Rebellions</span>
+      <a class="cell cell--card cell--span4 cell--lead reveal" href="projects/rebellions.html">
+        <span class="media media--16x9"><img src="assets/rebellions/feature-16x9.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Rebellions</span>
+          <span class="meta-line">Brand, social, 2026 to now</span>
           <span class="body">The social system and the AI Infra Summit carousel, first public work under a new direction.</span>
-        </a>
-        <a class="feature" href="projects/nudge-security.html">
-          <img src="assets/nudge/work-bento-2026.jpg" alt="" />
-          <span class="feature__meta"><span class="pill">Brand</span><span class="pill">Product</span><span class="date">2022 to 2026</span></span>
-          <span class="feature__title">Nudge Security</span>
+        </span>
+      </a>
+      <a class="cell cell--card cell--span3 reveal" href="projects/nudge-security.html">
+        <span class="media media--16x9"><img src="assets/nudge/work-bento-2026.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Nudge Security</span>
+          <span class="meta-line">Brand, product, 2022 to 2026</span>
           <span class="body">Four years across brand, product and web, from a prototype to a shipped design system.</span>
-        </a>
-      </div>
-      <a class="cell cell--card" href="projects/music.html">
-        <img src="assets/music/hb-gradient.jpg" alt="" />
-        <span class="meta-line">Identity, Posters, 2023 to 2025</span>
-        <span class="heading-lg">Music</span>
-        <span class="body">Logomarks, tour posters and monthly flyers for five acts.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="projects/imperva.html">
-        <img src="assets/imperva/video/overview-logo.jpg" alt="" />
-        <span class="meta-line">Product, Brand, 2018 to 2022</span>
-        <span class="heading-lg">Imperva</span>
-        <span class="body">A product UI system that grew into the brand, the site, the events and the offices.</span>
+      <a class="cell cell--card cell--tall reveal" href="projects/music.html">
+        <span class="media"><img src="assets/music/hb-poster-yellow.png" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Music</span>
+          <span class="meta-line">Identity, posters, 2023 to 2025</span>
+          <span class="body">Logomarks, tour posters and monthly flyers for five acts.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="projects/prevoty.html">
-        <img src="assets/prevoty/brand-bento.jpg" alt="" />
-        <span class="meta-line">Brand, Product, 2012 to 2018</span>
-        <span class="heading-lg">Prevoty</span>
-        <span class="body">Identity and product for a runtime security startup, through its acquisition.</span>
+      <a class="cell cell--card reveal" href="projects/imperva.html">
+        <span class="media media--4x3"><img src="assets/imperva/video/overview-logo.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Imperva</span>
+          <span class="meta-line">Product, brand, 2018 to 2022</span>
+          <span class="body">A product UI system that grew into the brand, the site, the events and the offices.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="projects/leadership-university.html">
-        <img src="assets/leadu/app-dubrovnik.jpg" alt="" />
-        <span class="meta-line">Brand, Web, 2019</span>
-        <span class="heading-lg">Leadership University</span>
-        <span class="body">Brand and site for a twelve episode leadership series, shot on location.</span>
+      <a class="cell cell--card reveal" href="projects/prevoty.html">
+        <span class="media media--4x3"><img src="assets/prevoty/brand-bento.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Prevoty</span>
+          <span class="meta-line">Brand, product, 2012 to 2018</span>
+          <span class="body">Identity and product for a runtime security startup, through its acquisition.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="projects/c-qnc-synth.html">
-        <img src="assets/cqnc/synth-app.jpg" alt="" />
-        <span class="meta-line">Instrument, Side project, 2025 to 2026</span>
-        <span class="heading-lg">C-QNC Synth</span>
-        <span class="body">A synth and groovebox in a browser tab: three voices, a drum machine, a mixer and a trance gate.</span>
+      <a class="cell cell--card reveal" href="projects/leadership-university.html">
+        <span class="media media--4x3"><img src="assets/leadu/app-dubrovnik.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Leadership University</span>
+          <span class="meta-line">Brand, web, 2019</span>
+          <span class="body">Brand and site for a twelve episode leadership series, shot on location.</span>
+        </span>
       </a>
-        </section>
+      <a class="cell cell--card reveal" href="projects/c-qnc-synth.html">
+        <span class="media media--4x3"><img src="assets/cqnc/synth-app.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">C-QNC Synth</span>
+          <span class="meta-line">Instrument, side project, 2025 to 2026</span>
+          <span class="body">A synth and groovebox in a browser tab: three voices, a drum machine, a mixer and a trance gate.</span>
+        </span>
+      </a>
+    </section>
 
+    <!-- Tools: the head ( clear, the backdrop shows through ), one live canvas,
+         the three tools, then preset plates. -->
     <section id="tools" class="sheet">
-      <div class="cell cell--label">
+      <div class="cell cell--head">
         <h2 class="display-xl">Tools &amp; Builds</h2>
-        <p class="body">Three tools I built for my own design work, each live at a URL.</p>
+        <p class="body">Three tools I built for my own design work.</p>
       </div>
-      <a class="cell cell--card" href="https://shader-lab-five.vercel.app">
-        <img src="assets/shader/mesh-card.jpg" alt="" />
-        <span class="meta-line">Generative, WebGL, 2026</span>
-        <span class="heading-lg">Shader lab</span>
-        <span class="body">Nine live shaders and 40 presets. The URL hash is the saved look, and any look exports as a looping MP4.</span>
+      <div class="cell cell--canvas reveal" id="lab-canvas">
+        <span class="media media--16x9"><video class="lab__vid" data-src="assets/shader/lab-loop.mp4?v=b4140097" poster="assets/shader/lab-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+        <span class="lab__name" id="lab-name">dotfield, klein</span>
+        <a class="lab__open" href="https://shader-lab-five.vercel.app">Open the lab</a>
+      </div>
+
+      <div class="cell cell--label">
+        <p class="body">Each one is live at a URL.</p>
+      </div>
+      <a class="cell cell--card reveal" href="https://shader-lab-five.vercel.app">
+        <span class="media media--4x3"><img src="assets/shader/mesh-card.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Shader lab</span>
+          <span class="meta-line">Generative, WebGL, 2026</span>
+          <span class="body">Nine live shaders and 40 presets. The URL hash is the saved look, and any look exports as a looping MP4.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="https://shader-lab-five.vercel.app/#glitchcut">
-        <img src="assets/glitchcut/glitchcut-still.jpg" alt="" />
-        <span class="meta-line">Video, Web Audio, 2026</span>
-        <span class="heading-lg">Glitchcut</span>
-        <span class="body">Song snippets in, glitch video out. Cuts land on the tempo grid or on the hits, and the export is the preview.</span>
+      <a class="cell cell--card reveal" href="https://shader-lab-five.vercel.app/#glitchcut">
+        <span class="media media--4x3"><img src="assets/glitchcut/glitchcut-still.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Glitchcut</span>
+          <span class="meta-line">Video, Web Audio, 2026</span>
+          <span class="body">Song snippets in, glitch video out. Cuts land on the tempo grid or on the hits, and the export is the preview.</span>
+        </span>
       </a>
-      <a class="cell cell--card" href="https://fontlab-type.vercel.app">
-        <img src="assets/fontlab/fontlab-app.jpg" alt="" />
-        <span class="meta-line">Type, Parametric, 2026</span>
-        <span class="heading-lg">Fontlab</span>
-        <span class="body">A parametric maker for wide display type. Sliders set weight, width, corners and inktraps, and it downloads real OTF and TTF files.</span>
+      <a class="cell cell--card reveal" href="https://fontlab-type.vercel.app">
+        <span class="media media--4x3"><img src="assets/fontlab/fontlab-app.jpg" alt="" /></span>
+        <span class="cell__text">
+          <span class="heading-lg">Fontlab</span>
+          <span class="meta-line">Type, parametric, 2026</span>
+          <span class="body">A parametric maker for wide display type. Sliders set weight, width, corners and inktraps, and it downloads real OTF and TTF files.</span>
+        </span>
       </a>
 
       <div class="cell cell--label">
@@ -184,12 +202,12 @@
       </div>
       <div class="cell cell--span3">
         <div class="plates">
-          <a class="plate" href="https://shader-lab-five.vercel.app/#dotfield&amp;fScale=0.7&amp;fDetail=4&amp;fGain=0.23&amp;fWarp=0.02&amp;fWarpScale=3.39&amp;fContrast=1.06&amp;fBias=-0.02&amp;fSpeed=0.15&amp;fMotion=0.13&amp;gDensity=200&amp;gExtent=20.7&amp;gHeight=1.24&amp;cPitch=63.4&amp;cYaw=-64.3&amp;cPersp=0.3&amp;cZoom=4.9&amp;cSpin=0.02&amp;mSizeSrc=1&amp;mSize=0.04&amp;mSizeMin=0&amp;mSizeEnd=0.65&amp;mSizePersp=0.85&amp;mAngleFix=-180&amp;alphaSrc=2&amp;blendMode=1&amp;colStart=0.42&amp;colEnd=0.36&amp;alphaStart=0.32&amp;alphaEnd=0.55&amp;fogStart=1.6&amp;inkB=ff7a1a&amp;bgCol=0b1a86&amp;bloomAmt=3&amp;bloomThr=0.72&amp;bloomRad=5.8&amp;contrast=0.97&amp;grainSpeed=0&amp;scale=1.25&amp;crush=1&amp;ditherMode=6&amp;ditherScale=2&amp;ditherThr=0.13&amp;ditherContrast=1.29&amp;ditherSpread=0.49"><img src="assets/shader/preset-dotfield-klein.jpg" alt="Orange halftone dots over a deep blue dithered terrain" loading="lazy" /><span class="meta-line">dotfield, klein</span></a>
-          <a class="plate" href="https://shader-lab-five.vercel.app/#coil"><img src="assets/shader/preset-coil-reference.jpg" alt="A glowing coil of rings, teal at the top and orange at the base" loading="lazy" /><span class="meta-line">coil, reference</span></a>
-          <a class="plate" href="https://shader-lab-five.vercel.app/#glass&amp;uCell=5&amp;uSizeVar=0.9&amp;uFuse=0&amp;uCut=0.92&amp;uProfile=0.85&amp;uRim=0.16&amp;uRelief=5&amp;uFacetN=0.8&amp;uAbsorb=2.2&amp;uSpec=1.2&amp;uShine=95&amp;uFresnel=0.7&amp;uSaturate=1.35"><img src="assets/shader/preset-glass-facet.jpg" alt="Faceted black glass beads and shards over a violet light" loading="lazy" /><span class="meta-line">glass, facet</span></a>
-          <a class="plate" href="https://shader-lab-five.vercel.app/#mesh&amp;fMode=1&amp;fScale=3.2&amp;fWarp=0.9&amp;fWarpScale=0.5&amp;fContrast=1.4&amp;fSpeed=0.12&amp;fMotion=0.5&amp;mChroma=0&amp;vignette=0.5&amp;crush=0.86&amp;ditherMode=0&amp;pixel=0"><img src="assets/shader/preset-mesh-strata.jpg" alt="Banded blue and white contour fields around black hollows" loading="lazy" /><span class="meta-line">mesh, strata</span></a>
-          <a class="plate" href="https://shader-lab-five.vercel.app/#pointcloud&amp;uDot=0.4&amp;uStretch=0.55&amp;uMask=0.8&amp;uSpread=0.9&amp;uFlow=1.1&amp;uScale=0.8&amp;uTurns=2"><img src="assets/shader/preset-pointcloud-swirl.jpg" alt="A cloud of pink and orange dots swirling over black" loading="lazy" /><span class="meta-line">pointcloud, swirl</span></a>
-          <a class="plate" href="https://shader-lab-five.vercel.app/#prism&amp;uCell=3&amp;uSizeVar=0.8&amp;uBlend=0&amp;uFacet=0.62&amp;uIOR=1.78&amp;uDisperse=0.09&amp;uAbsorb=2&amp;uFresnel=0.6&amp;uSpec=1.6&amp;uShine=220&amp;uBgDist=0.7&amp;uSaturate=1.45"><img src="assets/shader/preset-prism-cut.jpg" alt="Cut glass drops refracting a violet backdrop" loading="lazy" /><span class="meta-line">prism, cut</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#dotfield&amp;fScale=0.7&amp;fDetail=4&amp;fGain=0.23&amp;fWarp=0.02&amp;fWarpScale=3.39&amp;fContrast=1.06&amp;fBias=-0.02&amp;fSpeed=0.15&amp;fMotion=0.13&amp;gDensity=200&amp;gExtent=20.7&amp;gHeight=1.24&amp;cPitch=63.4&amp;cYaw=-64.3&amp;cPersp=0.3&amp;cZoom=4.9&amp;cSpin=0.02&amp;mSizeSrc=1&amp;mSize=0.04&amp;mSizeMin=0&amp;mSizeEnd=0.65&amp;mSizePersp=0.85&amp;mAngleFix=-180&amp;alphaSrc=2&amp;blendMode=1&amp;colStart=0.42&amp;colEnd=0.36&amp;alphaStart=0.32&amp;alphaEnd=0.55&amp;fogStart=1.6&amp;inkB=ff7a1a&amp;bgCol=0b1a86&amp;bloomAmt=3&amp;bloomThr=0.72&amp;bloomRad=5.8&amp;contrast=0.97&amp;grainSpeed=0&amp;scale=1.25&amp;crush=1&amp;ditherMode=6&amp;ditherScale=2&amp;ditherThr=0.13&amp;ditherContrast=1.29&amp;ditherSpread=0.49"><span class="media media--4x3"><img src="assets/shader/preset-dotfield-klein.jpg" alt="Orange halftone dots over a deep blue dithered terrain" loading="lazy" /></span><span class="meta-line">dotfield, klein</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#coil"><span class="media media--4x3"><img src="assets/shader/preset-coil-reference.jpg" alt="A glowing coil of rings, teal at the top and orange at the base" loading="lazy" /></span><span class="meta-line">coil, reference</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#glass&amp;uCell=5&amp;uSizeVar=0.9&amp;uFuse=0&amp;uCut=0.92&amp;uProfile=0.85&amp;uRim=0.16&amp;uRelief=5&amp;uFacetN=0.8&amp;uAbsorb=2.2&amp;uSpec=1.2&amp;uShine=95&amp;uFresnel=0.7&amp;uSaturate=1.35"><span class="media media--4x3"><img src="assets/shader/preset-glass-facet.jpg" alt="Faceted black glass beads and shards over a violet light" loading="lazy" /></span><span class="meta-line">glass, facet</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#mesh&amp;fMode=1&amp;fScale=3.2&amp;fWarp=0.9&amp;fWarpScale=0.5&amp;fContrast=1.4&amp;fSpeed=0.12&amp;fMotion=0.5&amp;mChroma=0&amp;vignette=0.5&amp;crush=0.86&amp;ditherMode=0&amp;pixel=0"><span class="media media--4x3"><img src="assets/shader/preset-mesh-strata.jpg" alt="Banded blue and white contour fields around black hollows" loading="lazy" /></span><span class="meta-line">mesh, strata</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#pointcloud&amp;uDot=0.4&amp;uStretch=0.55&amp;uMask=0.8&amp;uSpread=0.9&amp;uFlow=1.1&amp;uScale=0.8&amp;uTurns=2"><span class="media media--4x3"><img src="assets/shader/preset-pointcloud-swirl.jpg" alt="A cloud of pink and orange dots swirling over black" loading="lazy" /></span><span class="meta-line">pointcloud, swirl</span></a>
+          <a class="plate reveal" href="https://shader-lab-five.vercel.app/#prism&amp;uCell=3&amp;uSizeVar=0.8&amp;uBlend=0&amp;uFacet=0.62&amp;uIOR=1.78&amp;uDisperse=0.09&amp;uAbsorb=2&amp;uFresnel=0.6&amp;uSpec=1.6&amp;uShine=220&amp;uBgDist=0.7&amp;uSaturate=1.45"><span class="media media--4x3"><img src="assets/shader/preset-prism-cut.jpg" alt="Cut glass drops refracting a violet backdrop" loading="lazy" /></span><span class="meta-line">prism, cut</span></a>
         </div>
       </div>
 
@@ -198,9 +216,9 @@
       </div>
       <div class="cell cell--span3">
         <div class="plates plates--wide">
-          <a class="plate" href="https://fontlab-type.vercel.app/?preset=ritual&amp;text=Fontlab"><img src="assets/fontlab/preset-ritual.jpg" alt="Fontlab set in the ritual preset: heavy, chamfered, with spurs" loading="lazy" /><span class="meta-line">Ritual</span></a>
-          <a class="plate" href="https://fontlab-type.vercel.app/?preset=gummy&amp;text=Fontlab"><img src="assets/fontlab/preset-gummy.jpg" alt="Fontlab set in the gummy preset: wide, with round terminals" loading="lazy" /><span class="meta-line">Gummy</span></a>
-          <a class="plate" href="https://fontlab-type.vercel.app/?preset=pitlane&amp;text=Fontlab"><img src="assets/fontlab/preset-pitlane.jpg" alt="Fontlab set in the pitlane preset: slanted, extra wide, chamfered" loading="lazy" /><span class="meta-line">Pitlane</span></a>
+          <a class="plate reveal" href="https://fontlab-type.vercel.app/?preset=ritual&amp;text=Fontlab"><span class="media media--2x1"><img src="assets/fontlab/preset-ritual.jpg" alt="Fontlab set in the ritual preset: heavy, chamfered, with spurs" loading="lazy" /></span><span class="meta-line">Ritual</span></a>
+          <a class="plate reveal" href="https://fontlab-type.vercel.app/?preset=gummy&amp;text=Fontlab"><span class="media media--2x1"><img src="assets/fontlab/preset-gummy.jpg" alt="Fontlab set in the gummy preset: wide, with round terminals" loading="lazy" /></span><span class="meta-line">Gummy</span></a>
+          <a class="plate reveal" href="https://fontlab-type.vercel.app/?preset=pitlane&amp;text=Fontlab"><span class="media media--2x1"><img src="assets/fontlab/preset-pitlane.jpg" alt="Fontlab set in the pitlane preset: slanted, extra wide, chamfered" loading="lazy" /></span><span class="meta-line">Pitlane</span></a>
         </div>
       </div>
     </section>
@@ -221,25 +239,32 @@
         <h2 class="display-xl">Experience</h2>
         <p class="body">2002 to now.</p>
       </div>
-      <ol class="cell cell--span3 roles">
-        <li class="role"><span class="heading-sm">Rebellions</span><span class="role__title">Creative director</span><span class="role__date">2026 to now</span></li>
-        <li class="role"><span class="heading-sm">Nudge Security</span><span class="role__title">Creative director</span><span class="role__date">2022 to 2026</span></li>
-        <li class="role"><span class="heading-sm">Imperva</span><span class="role__title">Creative director</span><span class="role__date">2020 to 2022</span></li>
-        <li class="role"><span class="heading-sm">Imperva, formerly Prevoty</span><span class="role__title">Sr. product designer</span><span class="role__date">2012 to 2020</span></li>
-        <li class="role"><span class="heading-sm">Personagraph</span><span class="role__title">Lead UX and product designer</span><span class="role__date">2012 to 2013</span></li>
-        <li class="role"><span class="heading-sm">BBC Worldwide</span><span class="role__title">Lead UX designer</span><span class="role__date">2011 to 2012</span></li>
-        <li class="role"><span class="heading-sm">isodsgn, Lathian, Nichols</span><span class="role__title">Designer, art director</span><span class="role__date">2002 to 2011</span></li>
-        <li class="role"><span class="heading-sm">Gravity</span><span class="role__title">Director of design</span><span class="role__date">2010</span></li>
-        <li class="role"><span class="heading-sm">MySpace</span><span class="role__title">UX and UI designer</span><span class="role__date">2008 to 2009</span></li>
-      </ol>
+      <div class="cell cell--span3 roles">
+        <ol>
+          <li class="role"><span class="heading-sm">Rebellions</span><span class="role__title">Creative director</span><span class="role__date">2026 to now</span></li>
+          <li class="role"><span class="heading-sm">Nudge Security</span><span class="role__title">Creative director</span><span class="role__date">2022 to 2026</span></li>
+          <li class="role"><span class="heading-sm">Imperva</span><span class="role__title">Creative director</span><span class="role__date">2020 to 2022</span></li>
+          <li class="role"><span class="heading-sm">Imperva, formerly Prevoty</span><span class="role__title">Sr. product designer</span><span class="role__date">2012 to 2020</span></li>
+          <li class="role"><span class="heading-sm">Personagraph</span><span class="role__title">Lead UX and product designer</span><span class="role__date">2012 to 2013</span></li>
+        </ol>
+        <!-- Open on desktop, folded on phones: the script sets it by width. -->
+        <details class="roles__earlier" id="roles-earlier" open>
+          <summary>Earlier</summary>
+          <ol>
+            <li class="role"><span class="heading-sm">BBC Worldwide</span><span class="role__title">Lead UX designer</span><span class="role__date">2011 to 2012</span></li>
+            <li class="role"><span class="heading-sm">isodsgn, Lathian, Nichols</span><span class="role__title">Designer, art director</span><span class="role__date">2002 to 2011</span></li>
+            <li class="role"><span class="heading-sm">Gravity</span><span class="role__title">Director of design</span><span class="role__date">2010</span></li>
+            <li class="role"><span class="heading-sm">MySpace</span><span class="role__title">UX and UI designer</span><span class="role__date">2008 to 2009</span></li>
+          </ol>
+        </details>
+      </div>
     </section>
 
     <section class="sheet">
-      <!-- The rail stays empty here: the quotes introduce themselves. -->
+      <!-- The rail stays empty here: the quote introduces itself. -->
       <div class="cell cell--label"></div>
-      <div class="cell cell--span2 quotes">
+      <div class="cell cell--span3">
         <figure class="quote"><blockquote class="quote__text">"I've never met anyone with better taste. My number one pick for design and information architecture."</blockquote><figcaption class="quote__by">F. Brito, CTO, iv.ai</figcaption></figure>
-        <figure class="quote"><blockquote class="quote__text">"Trend-setting graphic style and cutting-edge tastes. Truly pushing the envelope."</blockquote><figcaption class="quote__by">Daniel Vickery, design, Google</figcaption></figure>
       </div>
     </section>
   </main>
@@ -252,214 +277,176 @@
   </footer>
 
   <script>
-    // Scroll-driven card train across the pinned hero.
     (function () {
-      const hero = document.querySelector('.hero');
-      const train = document.getElementById('train');
-      if (!hero || !train) return;
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const narrow = () => window.innerWidth < 900;
-      let ticking = false;
-      // The bar is clear over the hero loop and solid once content is under it.
-    (function () {
-      const bar = document.querySelector('.bar--top');
-      // the loop itself, not the hero: on phones the hero also holds the stacked cards
-      const art = document.querySelector('.hero__mesh') || document.querySelector('.hero');
-      if (!bar || !art) return;
-      let ticking = false;
-      function update() {
-        ticking = false;
-        const past = art.getBoundingClientRect().bottom <= bar.offsetHeight + 1;
-        bar.classList.toggle('is-solid', past);
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { requestAnimationFrame(update); ticking = true; }
-      }, { passive: true });
-      window.addEventListener('resize', update, { passive: true });
-      update();
-    })();
-
-    // Loader. The lockup lays out in HTML; its rects are copied into an SVG
-    // mask each frame, so the ash sheet carries the words as holes and the hero
-    // video shows through them. Falls back to plain ink where masks are absent.
-    (function () {
-      const el = document.getElementById('loader');
-      const word = document.getElementById('loader-word');
-      if (!el || !word) return;
-      const inner = document.getElementById('loader-inner');
-      const nameEl = document.getElementById('loader-name');
-      const rollEl = document.getElementById('loader-rollbox');
-      const svg = document.getElementById('loader-cut-svg');
-      const mask = document.getElementById('loader-cut');
-      const fill = document.getElementById('cut-fill');
-      const cutName = document.getElementById('cut-name');
-      const cutRule = document.getElementById('cut-rule');
-      const cutWord = document.getElementById('cut-word');
-      const cutClip = document.getElementById('cut-clip');
-
-      const cuts = window.CSS && CSS.supports &&
-        (CSS.supports('mask-image', 'url(#a)') || CSS.supports('-webkit-mask-image', 'url(#a)'));
-      if (cuts) el.classList.add('is-cut');
-
-      // An empty zero-size inline-block sits on the text baseline, so its
-      // bottom edge is the baseline the SVG text needs.
-      const baseline = function (host) {
-        const p = host.querySelector('.bl');
-        return p ? p.getBoundingClientRect().bottom : host.getBoundingClientRect().bottom;
+      const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const onScroll = function (fn) {
+        let ticking = false;
+        const run = function () { ticking = false; fn(); };
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+        window.addEventListener('resize', run, { passive: true });
+        fn();
       };
-      const set = function (n, a) { for (const k in a) n.setAttribute(k, a[k]); };
 
-      const sync = function () {
-        if (!cuts) return;
-        const vw = window.innerWidth, vh = window.innerHeight;
-        set(mask, { width: vw, height: vh });
-        set(fill, { width: vw, height: vh });
-        const cs = getComputedStyle(inner);
-        const face = {
-          'font-family': cs.fontFamily,
-          'font-size': cs.fontSize,
-          'font-weight': cs.fontWeight,
-          'letter-spacing': cs.letterSpacing === 'normal' ? '0' : cs.letterSpacing
+      // Bar: a border once the hero has gone by.
+      (function () {
+        const bar = document.querySelector('.bar--top');
+        const hero = document.querySelector('.hero');
+        if (!bar || !hero) return;
+        onScroll(function () {
+          bar.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= bar.offsetHeight + 1);
+        });
+      })();
+
+      // Backdrop: one scroll handler sets its opacity. Full over the hero, gone
+      // as Work rises past the middle of the screen, back while the Tools head
+      // is in view. Paused whenever it is invisible.
+      (function () {
+        const back = document.getElementById('backdrop');
+        const v = back && back.querySelector('video');
+        const work = document.getElementById('work');
+        const head = document.querySelector('#tools > .cell--head');
+        if (!back || !work || !head) return;
+        let loaded = false;
+        const clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+        const apply = function () {
+          const vh = window.innerHeight;
+          const w = work.getBoundingClientRect().top;
+          const hero = clamp((w - vh * 0.35) / (vh * 0.55));
+          const h = head.getBoundingClientRect();
+          // ramps in as the head enters, out as it leaves the top
+          const tools = Math.min(clamp((vh - h.top) / (vh * 0.35)), clamp(h.bottom / (vh * 0.35)));
+          const op = Math.max(hero, tools);
+          back.style.opacity = op.toFixed(3);
+          if (!v || reduce || !loaded) return;
+          if (op > 0.01) { if (v.paused) v.play().catch(function () {}); }
+          else if (!v.paused) v.pause();
         };
-        set(cutName, face); set(cutWord, face);
-        const nr = nameEl.getBoundingClientRect();
-        set(cutName, { x: nr.left, y: baseline(nameEl) });
-        const rr = rollEl.getBoundingClientRect();
-        set(cutRule, { x: rr.left, y: rr.top, width: 1, height: rr.height });
-        set(cutClip, { x: rr.left, y: rr.top, width: rr.width + 8, height: rr.height });
-        set(cutWord, { x: word.getBoundingClientRect().left, y: baseline(word) });
-      };
-
-      // Follow the roll while it moves, then settle.
-      let until = 0;
-      const follow = function () {
-        sync();
-        if (performance.now() < until) requestAnimationFrame(follow);
-      };
-      const track = function (ms) { until = performance.now() + ms; requestAnimationFrame(follow); };
-
-      const words = ['brands', 'interfaces', 'systems', 'synths', 'ideas'];
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let over = false;
-      const done = function () {
-        if (over) return;
-        over = true;
-        try { sessionStorage.setItem('seen-loader', '1'); } catch (e) {}
-        el.classList.add('is-done');
-        setTimeout(function () { el.remove(); }, 600);
-      };
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') done(); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
-      window.addEventListener('resize', sync);
-      sync();
-      if (reduce) { done(); return; }
-      let i = 0;
-      const step = function () {
-        i += 1;
-        if (i >= words.length) { done(); return; }
-        word.classList.add('is-out');
-        track(620);
-        setTimeout(function () {
-          word.firstChild.nodeValue = words[i];
-          cutWord.textContent = words[i];
-          word.classList.remove('is-out');
-          word.classList.add('is-in');
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { word.classList.remove('is-in'); track(620); });
-          });
-          setTimeout(step, 640);
-        }, 560);
-      };
-      setTimeout(step, 1040);
-      // never hold the page hostage if something stalls
-      setTimeout(done, 8200);
-    })();
-
-
-    // The second featured card lags as the pair scrolls through, which is the
-    // offset the reference's editorial block reads with.
-    (function () {
-      const lag = document.querySelector('.cell--feature .feature + .feature');
-      if (!lag) return;
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      let ticking = false;
-      function update() {
-        ticking = false;
-        if (window.innerWidth < 900) { lag.style.transform = ''; return; }
-        const r = lag.parentElement.getBoundingClientRect();
-        const from = window.innerHeight;
-        const to = window.innerHeight * 0.35;
-        const p = Math.max(0, Math.min(1, (from - r.top) / (from - to)));
-        lag.style.transform = 'translate3d(0,' + ((1 - p) * 140).toFixed(1) + 'px,0)';
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { requestAnimationFrame(update); ticking = true; }
-      }, { passive: true });
-      window.addEventListener('resize', update, { passive: true });
-      update();
-    })();
-
-    // The hero loop is a 2.4MB file behind a poster frame. Fetch it only on the
-    // widths that show it, and never against a reduced motion preference.
-    (function () {
-      const v = document.querySelector('video.hero__mesh');
-      if (!v) return;
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-      const start = function () {
-        v.src = v.dataset.src;
-        v.load();
-        v.play().catch(function () {});
-      };
-      if (document.readyState === 'complete') start();
-      else window.addEventListener('load', start, { once: true });
-    })();
-
-    // Each card carries its own --speed and --drift, so the field separates as
-      // it crosses: nearer cards run a little ahead, and everything rises or
-      // settles a touch. Read once, not per frame.
-      let layers = [];
-      let travel = 0;
-      function measure() {
-        layers = Array.prototype.map.call(train.querySelectorAll('.card'), function (el) {
-          el.style.transform = '';
-          const cs = getComputedStyle(el);
-          return {
-            el: el,
-            speed: parseFloat(cs.getPropertyValue('--speed')) || 1,
-            drift: parseFloat(cs.getPropertyValue('--drift')) || 0,
-            exit: train.offsetLeft + el.offsetLeft + el.offsetWidth
-          };
-        });
-        // Long enough that even the slowest card clears the left edge exactly as
-        // the hero releases, and no longer, or the tail of the scroll runs empty.
-        travel = layers.reduce(function (m, l) { return Math.max(m, l.exit / l.speed); }, 0);
-      }
-      measure();
-
-      function update() {
-        ticking = false;
-        if (narrow()) {
-          train.style.transform = '';
-          layers.forEach(function (l) { l.el.style.transform = ''; });
-          return;
+        if (v && !reduce) {
+          const start = function () { v.src = v.dataset.src; v.load(); loaded = true; apply(); };
+          if (document.readyState === 'complete') start();
+          else window.addEventListener('load', start, { once: true });
         }
-        const rect = hero.getBoundingClientRect();
-        const runway = hero.offsetHeight - window.innerHeight;
-        let p = runway > 0 ? Math.min(1, Math.max(0, -rect.top / runway)) : 0;
-        if (reduce) p = 0.35;
-        train.style.transform = '';
-        layers.forEach(function (l) {
-          const x = -p * travel * l.speed;
-          const y = p * l.drift;
-          l.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+        onScroll(apply);
+      })();
+
+      // Loader: the name and a word that rolls through five, then the page.
+      (function () {
+        const el = document.getElementById('loader');
+        const word = document.getElementById('loader-word');
+        if (!el || !word) return;
+        const words = ['brands', 'interfaces', 'systems', 'synths', 'ideas'];
+        let over = false;
+        const done = function () {
+          if (over) return;
+          over = true;
+          try { sessionStorage.setItem('seen-loader', '1'); } catch (e) {}
+          el.classList.add('is-done');
+          setTimeout(function () { el.remove(); }, 600);
+        };
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') done(); });
+        el.addEventListener('click', done);
+        if (reduce) { done(); return; }
+        let i = 0;
+        const step = function () {
+          i += 1;
+          if (i >= words.length) { done(); return; }
+          word.classList.add('is-out');
+          setTimeout(function () {
+            word.textContent = words[i];
+            word.classList.remove('is-out');
+            word.classList.add('is-in');
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { word.classList.remove('is-in'); });
+            });
+            setTimeout(step, 640);
+          }, 560);
+        };
+        setTimeout(step, 1040);
+        setTimeout(done, 8200);   // never hold the page hostage
+      })();
+
+      // Arrival: each .reveal host opens once at 15% in view. The host is
+      // observed; only the .media inside it is clipped.
+      (function () {
+        if (!document.documentElement.classList.contains('can-reveal')) return;
+        const io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(function (h) { io.observe(h); });
+      })();
+
+      // The lab canvas: a muted loop, fetched when it nears the screen, paused
+      // off it, poster only under reduced motion. The label follows the preset.
+      (function () {
+        const host = document.getElementById('lab-canvas');
+        const v = host && host.querySelector('video');
+        const label = document.getElementById('lab-name');
+        if (!v || reduce || !('IntersectionObserver' in window)) return;
+        const cues = [[1.3, 'dotfield, klein'], [3.1, 'coil, reference'], [4.9, 'glass, facet'], [6.7, 'mesh, strata'], [99, 'dotfield, klein']];
+        v.addEventListener('timeupdate', function () {
+          const t = v.currentTime;
+          for (let k = 0; k < cues.length; k++) { if (t < cues[k][0]) { if (label.textContent !== cues[k][1]) label.textContent = cues[k][1]; break; } }
         });
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { requestAnimationFrame(update); ticking = true; }
-      }, { passive: true });
-      window.addEventListener('resize', function () { measure(); update(); }, { passive: true });
-      update();
+        new IntersectionObserver(function (es) {
+          const e = es[0];
+          if (e.isIntersecting) {
+            if (!v.src) { v.src = v.dataset.src; v.load(); }
+            v.play().catch(function () {});
+          } else if (!v.paused) v.pause();
+        }, { rootMargin: '200px 0px' }).observe(host);
+      })();
+
+      // Experience: all roles on desktop, the five latest on phones with the
+      // rest folded under "Earlier".
+      (function () {
+        const d = document.getElementById('roles-earlier');
+        if (!d || !window.matchMedia) return;
+        const mq = matchMedia('(max-width: 767px)');
+        const set = function () { d.open = !mq.matches; };
+        set();
+        if (mq.addEventListener) mq.addEventListener('change', set);
+      })();
+
+      // Scroll-driven card train across the pinned hero ( desktop only ). Each
+      // card carries its own --speed and --drift, so the field separates as it
+      // crosses. Read once, not per frame.
+      (function () {
+        const hero = document.querySelector('.hero');
+        const train = document.getElementById('train');
+        if (!hero || !train) return;
+        const narrow = function () { return window.innerWidth < 900; };
+        let layers = [];
+        let travel = 0;
+        const measure = function () {
+          layers = Array.prototype.map.call(train.querySelectorAll('.card'), function (el) {
+            el.style.transform = '';
+            const cs = getComputedStyle(el);
+            return {
+              el: el,
+              speed: parseFloat(cs.getPropertyValue('--speed')) || 1,
+              drift: parseFloat(cs.getPropertyValue('--drift')) || 0,
+              exit: train.offsetLeft + el.offsetLeft + el.offsetWidth
+            };
+          });
+          // Long enough that the slowest card clears the left edge exactly as
+          // the hero releases, and no longer.
+          travel = layers.reduce(function (m, l) { return Math.max(m, l.exit / l.speed); }, 0);
+        };
+        measure();
+        window.addEventListener('resize', measure, { passive: true });
+        onScroll(function () {
+          if (narrow()) { layers.forEach(function (l) { l.el.style.transform = ''; }); return; }
+          const rect = hero.getBoundingClientRect();
+          const runway = hero.offsetHeight - window.innerHeight;
+          let p = runway > 0 ? Math.min(1, Math.max(0, -rect.top / runway)) : 0;
+          if (reduce) p = 0.35;
+          layers.forEach(function (l) {
+            l.el.style.transform = 'translate3d(' + (-p * travel * l.speed) + 'px,' + (p * l.drift) + 'px,0)';
+          });
+        });
+      })();
     })();
   </script>
   <script src="menu.js?v=1e8b53f2"></script>
