@@ -1,5 +1,6 @@
 /* Shared video behavior for project pages.
-   1. Autoplay muted while in view, pause when scrolled away.
+   1. Autoplay muted while in view, pause when scrolled away. Under reduced
+      motion nothing autoplays and the poster stands in.
    2. Where a video carries sound ( data-sound ), a tap toggles it: first tap
       unmutes and restarts from the top so the voice is heard from the start,
       the next tap mutes again. The label says which state you are in. */
@@ -7,7 +8,11 @@
   const vids = document.querySelectorAll('video[data-autoplay-inview]');
   if (!vids.length) return;
 
-  if ('IntersectionObserver' in window) {
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  if (reduce) {
+    // poster only: no autoplay
+  } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const v = e.target;

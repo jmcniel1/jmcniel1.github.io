@@ -75,7 +75,7 @@
         <h1 class="hero__hed">Brand, product and web design for software, AI silicon and music</h1>
         <a class="hero__caption" href="#tools">Shader lab, WebGL, 2026</a>
         <div class="train" id="train">
-          <a class="card card--2" href="projects/rebellions.html"><img src="assets/rebellions/carousel-1-cover.jpg" alt="" /><span class="card__cap">Rebellions<span class="meta-line">Brand, social</span></span></a>
+          <a class="card card--2" href="projects/rebellions.html"><video src="assets/rebellions/rebel100-chip-to-card.mp4?v=b748d09c" poster="assets/rebellions/rebel100-chip-to-card-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video><span class="card__cap">Rebellions<span class="meta-line">Brand, social</span></span></a>
           <a class="card card--0" href="projects/music.html"><img src="assets/music/hb-epk-card.jpg" alt="" /><span class="card__cap">Music<span class="meta-line">Identity, posters</span></span></a>
           <a class="card card--1" href="projects/nudge-security.html"><img src="assets/nudge/work-bento-2026.jpg" alt="" /><span class="card__cap">Nudge Security<span class="meta-line">Brand, product</span></span></a>
           <a class="card card--3" href="projects/prevoty.html"><img src="assets/prevoty/brand-bento.jpg" alt="" /><span class="card__cap">Prevoty<span class="meta-line">Brand</span></span></a>
@@ -99,11 +99,11 @@
         <p class="body">Seven projects, 2012 to 2026.</p>
       </div>
       <a class="cell cell--card cell--span4 cell--lead reveal" href="projects/rebellions.html">
-        <span class="media media--16x9"><img src="assets/rebellions/feature-16x9.jpg" alt="" /></span>
+        <span class="media media--16x9" data-inview-video><video data-src="assets/rebellions/rebel100-chip-to-card.mp4?v=b748d09c" poster="assets/rebellions/rebel100-chip-to-card-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
         <span class="cell__text">
           <span class="heading-lg">Rebellions</span>
-          <span class="meta-line">Brand, social, 2026 to now</span>
-          <span class="body">The social system and the AI Infra Summit carousel, first public work under a new direction.</span>
+          <span class="meta-line">Brand, social, film, 2026 to now</span>
+          <span class="body">The social system, the AI Infra Summit carousel, a Rebel100 film, the brand guideline, pattern work and a homepage.</span>
         </span>
       </a>
       <a class="cell cell--card cell--span3 reveal" href="projects/nudge-security.html">
@@ -396,6 +396,35 @@
             v.play().catch(function () {});
           } else if (!v.paused) v.pause();
         }, { rootMargin: '200px 0px' }).observe(host);
+      })();
+
+      // Muted loops in the work sheet: fetched near the screen, paused off it,
+      // poster only under reduced motion.
+      (function () {
+        if (reduce || !('IntersectionObserver' in window)) return;
+        document.querySelectorAll('[data-inview-video]').forEach(function (host) {
+          const v = host.querySelector('video');
+          if (!v) return;
+          new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) {
+              if (!v.src) { v.src = v.dataset.src; v.load(); }
+              v.play().catch(function () {});
+            } else if (!v.paused) v.pause();
+          }, { rootMargin: '200px 0px' }).observe(host);
+        });
+      })();
+
+      // Loops in the hero train: paused off screen, poster only under reduced
+      // motion ( load() after dropping autoplay puts the poster back ).
+      (function () {
+        const vs = document.querySelectorAll('.train video');
+        if (!vs.length) return;
+        if (reduce) { vs.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.load(); }); return; }
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
+        });
+        vs.forEach(function (v) { io.observe(v); });
       })();
 
       // Experience: all roles on desktop, the five latest on phones with the

@@ -336,6 +336,9 @@ main.case-study .video-figure figcaption { font-style: normal; text-align: left;
   transform: none;
 }
 .project.case-study .video-figure__player {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 0;
   box-shadow: none;
 }
