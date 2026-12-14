@@ -72,7 +72,8 @@ img { display: block; }
   transition: background .25s ease, border-color .25s ease;
 }
 .bar--top.is-solid { background: rgba(0, 0, 0, .78); border-bottom-color: var(--line); }
-.bar__name { display: inline-block; font-weight: 500; font-size: 30px; letter-spacing: -.03em; line-height: 44px; white-space: nowrap; }
+.bar__name { display: inline-flex; align-items: center; height: 44px; }
+.bar__name img { display: block; height: 22px; width: auto; }
 /* Slow color cycle on the name, the one detail kept from the old site.
    The darker stops are lifted so each holds 3:1 or better on black. */
 @keyframes name-cycle {
@@ -454,7 +455,7 @@ main { position: relative; z-index: 1; }
    ───────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   :root { --pad: 20px; --bar: 44px; --gutter: 20px; }
-  .bar__name { font-size: 15px; letter-spacing: -.01em; }
+  .bar__name img { height: 15px; }
   .bar--top { background: rgba(0, 0, 0, .62); }
   .hero__hed { font-size: clamp(38px, 10.6vw, 46px); line-height: 1; bottom: 84px; }
   /* the hed sits low on a phone, so the scrim runs up from the bottom */
